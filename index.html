@@ -227,8 +227,9 @@ footer{border-top:1px solid var(--line);padding-top:26px;color:var(--muted);font
 .idea h4{margin:0 0 4px;font-size:15.5px}.idea p{margin:0;color:var(--muted);font-size:13.5px}
 .an-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .an-error{color:var(--red);font-size:14px;font-weight:700;min-height:20px;margin:10px 0 0}
-.an-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-.an-toolbar .btn{flex:1 1 210px}
+.comp-block{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.comp-block h4{margin:0 0 2px;font-size:16px;overflow-wrap:anywhere}
+.comp-block .comp-meta{color:var(--muted);font-size:13px;margin:0 0 14px}
 .an-note{border:1px solid rgba(245,166,35,.45);background:rgba(245,166,35,.08);border-radius:14px;padding:14px 16px;color:#f3e2bd;font-size:14px;margin-bottom:22px}
 .an-note strong{color:var(--amber2)}
 .an-status{color:var(--muted);font-size:14px;font-weight:700;min-height:20px;margin:10px 0 0}
@@ -312,7 +313,7 @@ input::placeholder{color:var(--muted2)}
           <div>
             <p class="eyebrow">Agent Fleet × YAGA</p>
             <h1>Paste your channel.<br>Get your <em>next 100,000 views</em> plan.</h1>
-            <p class="lede">A free public dashboard for creators: audit your current videos, compare against a competitor channel, see exactly what the next 100,000 genuine views require, and get scored content ideas to make next. No sign-up, nothing to install.</p>
+            <p class="lede">A free public dashboard for creators: audit your current videos, let our agents find and compare your competitors, see exactly what the next 100,000 genuine views require, and get scored content ideas to make next. No sign-up, nothing to install.</p>
           </div>
           <div class="hero-actions">
             <a class="btn primary" href="#analyzer">Analyze my channel</a>
@@ -357,36 +358,23 @@ input::placeholder{color:var(--muted2)}
       <section class="tool" id="analyzer">
         <div class="sec-head">
           <div><h2>Channel Growth Analyzer</h2>
-          <p>Paste your channel link — we research your current videos live, compare you with a competitor if you add one, and give you a concrete next-100,000-views plan with scored content suggestions.</p></div>
+          <p>Paste your channel link — our agents research your current videos live, find your competitors and compare you with them, and give you a concrete next-100,000-views plan with scored content suggestions. One link is all you enter.</p></div>
           <span class="badge">Live · Free · No login</span>
         </div>
 
         <div class="an-steps">
           <div class="an-step"><b>Step 1</b><h3>Paste your channel link</h3><p>Your @handle or full youtube.com channel URL. That's all we need.</p></div>
-          <div class="an-step"><b>Step 2</b><h3>We research live</h3><p>Subscribers, total views, video count, median views and your top videos — fetched from YouTube for you.</p></div>
+          <div class="an-step"><b>Step 2</b><h3>Our agents research live</h3><p>Subscribers, total views, video count, median views and your top videos — plus competitors in your niche, found for you automatically.</p></div>
           <div class="an-step"><b>Step 3</b><h3>Get your plan</h3><p>Competitor gap, videos needed for the next 100,000 views, and the topics to make next.</p></div>
         </div>
 
         <div class="an-grid">
           <form id="an-form" novalidate>
-            <div class="an-toolbar">
-              <button class="btn" type="button" id="an-load-example">Load example (@misaalstudiourdu)</button>
-              <button class="btn" type="button" id="an-clear">Clear / analyze another channel</button>
-            </div>
             <p class="an-sub">Your channel</p>
             <div class="an-fields">
               <div class="full"><label class="field" for="an-link">Channel link or @handle</label>
                 <input type="text" id="an-link" placeholder="@yourchannel or youtube.com/@yourchannel" autocomplete="off">
-                <div class="hint">Changing this clears the previous channel's report, so old results can't be mistaken for the new channel.</div></div>
-              <div class="full"><label class="field" for="cp-link">Competitor link or @handle <span style="color:var(--muted2)">(optional)</span></label>
-                <input type="text" id="cp-link" placeholder="youtube.com/@competitor" autocomplete="off">
-                <div class="hint">A channel you want to catch. We'll fetch their public numbers the same way and compare.</div></div>
-              <div class="full"><label class="field" for="an-niche">What is your channel about? <span style="color:var(--muted2)">(optional)</span></label>
-                <input type="text" id="an-niche" placeholder="e.g. cooking, football tactics, phone reviews" maxlength="120">
-                <div class="hint">Sharpens your content suggestions. Separate topics with commas.</div></div>
-              <div><label class="field" for="an-cadence">Videos you can publish / week</label>
-                <input type="number" id="an-cadence" min="0.25" step="0.25" placeholder="2" inputmode="decimal">
-                <div class="hint">Optional — leave blank for 2/week.</div></div>
+                <div class="hint">That's all we need — our agents fetch your numbers live and find your competitors for you. Changing this clears the previous channel's report.</div></div>
             </div>
             <button class="btn primary" type="submit" id="an-submit" disabled style="width:100%;margin-top:22px;min-height:50px;font-size:16px">Analyze my channel →</button>
             <p class="an-status" id="an-status" aria-live="polite"></p>
@@ -396,7 +384,7 @@ input::placeholder{color:var(--muted2)}
 
           <div class="an-result" id="an-result" aria-live="polite">
             <h3>No channel analyzed yet</h3>
-            <p class="muted">Paste your channel link on the left, then press <strong style="color:var(--ink)">Analyze my channel</strong>. Or use <strong style="color:var(--ink)">Load example</strong> to see a live report first.</p>
+            <p class="muted">Paste your channel link on the left, then press <strong style="color:var(--ink)">Analyze my channel</strong>. Our agents will research your channel and find your competitors automatically.</p>
           </div>
         </div>
       </section>
@@ -896,20 +884,12 @@ function anClearReport(title,body){
   $("an-result").innerHTML="<h3>"+esc(title)+"</h3><p class='muted'>"+esc(body)+"</p>";
 }
 function anClearAll(focusLink){
-  ["an-link","cp-link","an-niche","an-cadence"].forEach(function(id){$(id).value=""});
+  $("an-link").value="";
   $("an-error").textContent=""; anForLink="";
-  anClearReport("No channel analyzed yet","Paste your channel link, then press Analyze my channel. Or use Load example to see a live report first.");
+  anClearReport("No channel analyzed yet","Paste your channel link, then press Analyze my channel. Our agents will research your channel and find your competitors automatically.");
   anValidate();
   if(focusLink)$("an-link").focus();
 }
-$("an-clear").addEventListener("click",function(){anClearAll(true)});
-$("an-load-example").addEventListener("click",function(){
-  $("an-link").value="@misaalstudiourdu";
-  if(!$("an-niche").value.trim())$("an-niche").value="engineering, mega projects, everyday science";
-  $("an-error").textContent="";
-  anValidate();
-  $("an-form").requestSubmit ? $("an-form").requestSubmit() : $("an-submit").click();
-});
 $("an-link").addEventListener("input",function(){
   var v=this.value.trim();
   if(anHasReport&&v!==anForLink){
@@ -918,7 +898,6 @@ $("an-link").addEventListener("input",function(){
   $("an-error").textContent="";
   anValidate();
 });
-["cp-link","an-niche","an-cadence"].forEach(function(id){$(id).addEventListener("input",anValidate)});
 anValidate();
 
 function fetchChannel(link){
@@ -962,17 +941,12 @@ $("an-form").addEventListener("submit",function(e){
   e.preventDefault();
   var link=$("an-link").value.trim();
   if(!link||anLoading){$("an-link").focus();return}
-  var cpLink=$("cp-link").value.trim();
-  var cadence=Math.max(0.25,parseFloat($("an-cadence").value)||2);
+  var cadence=2;
   anLoading=true; $("an-error").textContent=""; anValidate();
   $("an-submit").textContent="Researching…";
-  $("an-result").innerHTML="<h3>Researching "+esc(link)+"…</h3><p class='muted'>Fetching subscribers, views and current videos from YouTube"+(cpLink?" — plus your competitor":"")+". This takes a few seconds.</p>";
+  $("an-result").innerHTML="<h3>Researching "+esc(link)+"…</h3><p class='muted'>Our agents are fetching your subscribers, views and current videos from YouTube — and finding your competitors. This takes a few seconds.</p>";
 
-  var mainP=fetchChannel(link);
-  var cpP=cpLink?fetchChannel(cpLink).then(function(d){return{data:d}},function(err){return{error:err}}):Promise.resolve(null);
-
-  Promise.all([mainP,cpP]).then(function(results){
-    var d=results[0], cp=results[1];
+  fetchChannel(link).then(function(d){
     var name=chName(d,link);
     var subs=+d.subs||0, views=+d.total_views||0, videos=+d.video_count||0, median=+d.median_views||0;
     var tops=Array.isArray(d.top_videos)?d.top_videos:[];
@@ -1010,37 +984,42 @@ $("an-form").addEventListener("submit",function(e){
     }
 
     var cmpHtml="", cpText="";
-    if(cp&&cp.data){
-      var cd=cp.data, cpName=chName(cd,cpLink);
-      var cpSubs=+cd.subs||0, cpViews=+cd.total_views||0, cpMedian=+cd.median_views||0, cpVideos=+cd.video_count||0;
-      cmpHtml="<p class='an-h'>You vs "+esc(cpName)+"</p>"+
-        cmpBlock("Subscribers",subs,cpSubs,name,cpName)+
-        cmpBlock("Total views",views,cpViews,name,cpName)+
-        cmpBlock("Median views / video",median,cpMedian,name,cpName)+
-        cmpBlock("Videos published",videos,cpVideos,name,cpName);
-      if(cpMedian>median&&median>0)cmpHtml+="<p class='muted'>Their typical video gets <strong style='color:var(--ink)'>"+(cpMedian/median).toFixed(1)+"×</strong> your typical video. Close that per-video gap first — subscriber totals follow.</p>";
-      else if(median>cpMedian&&cpMedian>0)cmpHtml+="<p class='muted'>Your typical video already outperforms theirs. Keep the cadence and the gap compounds.</p>";
-      cpText="COMPETITOR: "+cpName+" — "+fmt(cpSubs)+" subs, "+fmt(cpViews)+" views, "+fmt(cpVideos)+" videos, "+fmt(cpMedian)+" median views/video\n\n";
-    }else if(cp&&cp.error){
-      cmpHtml="<p class='an-h'>Competitor comparison</p><p class='muted'>Couldn't fetch the competitor channel: "+esc(cp.error.message||cp.error)+". Check that link and re-run.</p>";
+    var competitors=Array.isArray(d.competitors)?d.competitors:[];
+    if(competitors.length){
+      cmpHtml="<p class='an-h'>Competitors our agents found for you</p>"+
+        "<p class='muted' style='margin-bottom:14px'>Channels in your space, fetched live — here is exactly where you stand against each one.</p>"+
+        competitors.map(function(c){
+          var cName=chName(c,c.name||c.title||c.handle||"Competitor channel");
+          var cSubs=+c.subs||0, cViews=+c.total_views||0, cVideos=+c.video_count||0;
+          var cAvg=(c.avg_views_per_video!=null)?+c.avg_views_per_video:(cVideos?cViews/cVideos:0);
+          return "<div class='comp-block'><h4>"+esc(cName)+"</h4>"+
+            "<p class='comp-meta'>"+fmt(cSubs)+" subscribers · "+fmt(cViews)+" total views · "+fmt(cVideos)+" videos · "+fmt(cAvg)+" avg views/video</p>"+
+            cmpBlock("Subscribers",subs,cSubs,name,cName)+
+            cmpBlock("Total views",views,cViews,name,cName)+
+            cmpBlock("Avg views / video",avg,cAvg,name,cName)+
+            "</div>";
+        }).join("");
+      cpText="COMPETITORS OUR AGENTS FOUND\n"+competitors.map(function(c){
+        var cName=chName(c,c.name||c.title||c.handle||"Competitor channel");
+        var cVideos=+c.video_count||0;
+        var cAvg=(c.avg_views_per_video!=null)?+c.avg_views_per_video:(cVideos?(+c.total_views||0)/cVideos:0);
+        return "- "+cName+": "+fmt(+c.subs||0)+" subs, "+fmt(+c.total_views||0)+" total views, "+fmt(cVideos)+" videos, "+fmt(cAvg)+" avg views/video (you: "+fmt(subs)+" subs, "+fmt(views)+" views, "+fmt(avg)+" avg views/video)";
+      }).join("\n")+"\n\n";
     }else{
-      cmpHtml="<p class='an-h'>Competitor comparison</p><p class='muted'>Add a competitor link on the left and re-run — we'll fetch their numbers live and show exactly where you stand.</p>";
+      cmpHtml="<p class='an-h'>Competitors our agents found for you</p><p class='muted'>No close competitors found yet — our agents couldn't identify a comparable channel in your niche this time. Your audit and next-100,000-views plan below still stand on your own numbers.</p>";
+      cpText="COMPETITORS: No close competitors found yet.\n\n";
     }
 
-    var topics=$("an-niche").value.split(",").map(function(t){return t.trim()}).filter(Boolean);
-    if(!topics.length)topics=["your topic"];
-    function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
     var templates=[
-      ["Why {t} works differently than you think","Curiosity gap + a clear payoff. Film the long version, cut the single best reveal into a Short."],
-      ["The hidden system behind {t}","Show the parts nobody sees — maps, diagrams, scale. Visual topics hold retention."],
-      ["{T}: the mistake almost everyone makes","Mistake framing earns clicks from beginners and experts alike. End with the fix."],
-      ["What happens when {t} fails?","Failure and consequence is your strongest hook. Open on the worst case, then explain why."],
-      ["How {t} actually works — in one diagram","One visual, built up step by step. Highly shareable, evergreen search value."],
-      ["{T} explained at 3 scales: tiny, human, giant","Scale reveals are made for Shorts discovery and long-form watch time together."]
+      ["The hidden system behind your most-watched topic","Show the parts nobody sees — maps, diagrams, scale. Visual topics hold retention."],
+      ["What happens when it fails?","Failure and consequence is your strongest hook. Open on the worst case, then explain why."],
+      ["The mistake almost everyone makes","Mistake framing earns clicks from beginners and experts alike. End with the fix."],
+      ["How it actually works — in one diagram","One visual, built up step by step. Highly shareable, evergreen search value."],
+      ["Explained at 3 scales: tiny, human, giant","Scale reveals are made for Shorts discovery and long-form watch time together."],
+      ["Why it works differently than you think","Curiosity gap + a clear payoff. Film the long version, cut the single best reveal into a Short."]
     ];
     var ideas=templates.map(function(tp,i){
-      var t=topics[i%topics.length];
-      return {title:tp[0].replace("{t}",t).replace("{T}",cap(t)),why:tp[1],score:(9.2-i*0.35).toFixed(1)};
+      return {title:tp[0],why:tp[1],score:(9.2-i*0.35).toFixed(1)};
     });
     if(best)ideas.unshift({title:"Sequel: "+best.title+" — Part 2",why:"Your proven winner ("+fmt(bestViews)+" views) already has demand. A follow-up is the lowest-risk video you can make next.",score:"9.5"});
 
