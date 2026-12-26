@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Agent + YouTube Growth Dashboard</title>
+<style>
+:root{
+  --bg:#060d1f; --bg2:#08142b; --panel:#0b1932; --panel2:#0e2142; --line:#1c335c;
+  --ink:#f2f6ff; --muted:#9db1d1; --muted2:#7288ad;
+  --amber:#f5a623; --amber2:#ffc65c; --teal:#2dd4bf; --red:#fb7185; --green:#34d399; --blue:#60a5fa;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-system,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}
+button,input,select{font:inherit}
+button{min-height:42px;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+/* Layout */
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;padding:26px 18px;background:var(--bg2);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;gap:12px;align-items:center;padding:2px 6px}
+.brand-mark{width:42px;height:42px;border-radius:11px;background:var(--amber);color:#1a1200;display:grid;place-items:center;font-weight:900;font-size:20px;flex:none}
+.brand strong{display:block;font-size:15px;line-height:1.2;letter-spacing:.01em}
+.brand span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav a{display:flex;align-items:center;gap:11px;min-height:44px;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--muted);font-size:14.5px;font-weight:600}
+.nav a:hover{background:var(--panel2);color:var(--ink)}
+.nav a.active{background:var(--panel2);color:var(--ink);box-shadow:inset 3px 0 0 var(--amber)}
+.nav .ico{width:20px;text-align:center;flex:none;font-size:16px}
+.side-note{margin-top:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.side-note strong{font-size:13px;display:block;margin-bottom:4px}
+.side-note p{margin:0;color:var(--muted);font-size:12.5px}
+.pill{display:inline-flex;align-items:center;gap:7px;background:rgba(45,212,191,.12);color:var(--teal);border:1px solid rgba(45,212,191,.35);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--teal);display:inline-block}
+.main{padding:30px clamp(18px,3.4vw,44px) 44px;max-width:1280px;width:100%;margin:0 auto;min-width:0}
+.topbar{display:none}
+
+/* Hero / overview */
+.hero{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;flex-wrap:wrap;margin-bottom:22px}
+.eyebrow{color:var(--amber);font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:0;letter-spacing:-.02em;max-width:700px}
+h1 em{font-style:normal;color:var(--amber)}
+.lede{color:var(--muted);font-size:16.5px;max-width:680px;margin:14px 0 0}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:11px;padding:11px 18px;font-weight:700;font-size:14.5px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+.btn:hover{border-color:var(--amber)}
+.btn.primary{background:var(--amber);border-color:var(--amber);color:#1a1200}
+.btn.primary:hover{background:var(--amber2)}
+.btn:disabled{opacity:.55;cursor:wait}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.kpi .label{color:var(--muted);font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.kpi .value{font-size:40px;font-weight:850;letter-spacing:-.02em;line-height:1.1;margin:6px 0 2px}
+.kpi .value small{font-size:18px;color:var(--muted);font-weight:700}
+.kpi .sub{color:var(--muted);font-size:13.5px}
+.kpi .bar{height:6px;border-radius:99px;background:#16294d;margin-top:14px;overflow:hidden}
+.kpi .bar i{display:block;height:100%;border-radius:99px}
+.amber{color:var(--amber)} .teal{color:var(--teal)} .green{color:var(--green)} .blue{color:var(--blue)}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:34px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{color:var(--muted);margin:0;font-size:14.5px}
+.facts{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.facts li{display:flex;gap:10px;font-size:14.5px;color:#dbe6f7}
+.facts li::before{content:"✓";color:var(--teal);font-weight:900;flex:none}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{font-size:12px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--bg2)}
+
+/* Sections */
+section.tool{scroll-margin-top:22px;margin-bottom:34px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px)}
+.sec-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;flex-wrap:wrap;margin-bottom:22px}
+.sec-head h2{margin:0;font-size:clamp(22px,3vw,30px);letter-spacing:-.015em}
+.sec-head p{margin:8px 0 0;color:var(--muted);max-width:640px;font-size:15px}
+.badge{flex:none;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:6px 12px;border:1px solid rgba(245,166,35,.45);color:var(--amber);background:rgba(245,166,35,.1)}
+.badge.tealb{border-color:rgba(45,212,191,.45);color:var(--teal);background:rgba(45,212,191,.08)}
+
+label.field{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:7px;letter-spacing:.02em}
+input[type=number],input[type=text]{width:100%;min-height:46px;background:var(--bg2);border:1px solid var(--line);border-radius:11px;color:var(--ink);padding:11px 13px;font-size:16px}
+input[type=number]:focus,input[type=text]:focus{border-color:var(--amber);outline:none}
+input[type=range]{width:100%;min-height:36px;accent-color:var(--amber)}
+.hint{font-size:12.5px;color:var(--muted2);margin-top:5px}
+
+/* Simulator */
+.sim-grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:18px}
+.seg button{background:var(--bg2);border:1px solid var(--line);color:var(--muted);border-radius:10px;font-weight:800;font-size:15px;padding:9px 2px}
+.seg button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#1a1200}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:13px 15px}
+.stat .v{font-size:25px;font-weight:850;line-height:1.15;font-variant-numeric:tabular-nums}
+.stat .l{color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.progress{height:12px;background:#16294d;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.progress i{display:block;height:100%;width:0;background:var(--teal);border-radius:99px;transition:width .12s linear}
+.agents{display:flex;flex-wrap:wrap;gap:5px;background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:14px;min-height:74px;align-content:flex-start;margin-bottom:14px}
+.agent{width:14px;height:14px;border-radius:4px;background:#23406f;transition:background .15s,transform .15s}
+.agent.busy{background:var(--amber)}
+.agent.done{background:var(--teal)}
+.agent.small{width:9px;height:9px;border-radius:3px}
+canvas.chart{width:100%;height:150px;display:block;background:var(--bg2);border:1px solid var(--line);border-radius:13px}
+.sim-status{font-size:14.5px;color:var(--muted);margin:12px 0 0;min-height:22px}
+.sim-status strong{color:var(--ink)}
+
+/* Calculator */
+.calc-grid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:26px}
+.inputs{display:grid;gap:16px;align-content:start}
+.tier{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px}
+.tier h3{margin:0 0 2px;font-size:16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tier .req{color:var(--muted);font-size:13px;margin-bottom:14px}
+.meter{margin-bottom:13px}
+.meter:last-child{margin-bottom:0}
+.meter-top{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;margin-bottom:6px;flex-wrap:wrap}
+.meter-top b{font-variant-numeric:tabular-nums}
+.meter-top span{color:var(--muted)}
+.track{height:10px;background:#16294d;border-radius:99px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:99px;background:var(--amber);transition:width .3s}
+.track i.tealbar{background:var(--teal)} .track i.bluebar{background:var(--blue)}
+.verdict{border-radius:14px;padding:16px 18px;font-size:15px;background:rgba(45,212,191,.09);border:1px solid rgba(45,212,191,.4)}
+.verdict strong{color:var(--teal)}
+
+/* Topic scorer */
+.topic-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px}
+.slider-row{margin-bottom:8px}
+.slider-row .lab{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.slider-row .lab output{color:var(--amber);font-weight:850;font-variant-numeric:tabular-nums}
+.slider-row .desc{font-size:12.5px;color:var(--muted2);margin-top:-4px}
+.score-box{display:flex;gap:18px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+.score-num{font-size:52px;font-weight:900;line-height:1;letter-spacing:-.02em}
+.score-num small{font-size:19px;color:var(--muted)}
+.score-box h3{margin:0 0 4px;font-size:17px}
+.score-box p{margin:0;color:var(--muted);font-size:14px}
+.tips{margin:0;padding-left:19px;color:#dbe6f7;font-size:14.5px;display:grid;gap:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{background:var(--bg2);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;min-height:38px}
+.chips button:hover{color:var(--ink);border-color:var(--amber)}
+.ranked{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.ranked li{display:flex;gap:12px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ranked .rank{width:30px;height:30px;border-radius:9px;background:var(--panel2);display:grid;place-items:center;font-weight:850;flex:none}
+.ranked li:first-child .rank{background:var(--amber);color:#1a1200}
+.ranked .t{flex:1;min-width:0;font-size:14.5px;font-weight:600;overflow-wrap:anywhere}
+.ranked .s{font-weight:850;color:var(--teal);font-variant-numeric:tabular-nums}
+.ranked .rm{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;width:38px;height:38px;min-height:38px;flex:none;font-size:16px}
+.empty{border:1.5px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--muted);font-size:14.5px}
+
+/* Thumbnail */
+.thumb-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:26px}
+.thumb{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#071126;border:1px solid var(--line)}
+.thumb svg{position:absolute;inset:0;width:100%;height:100%}
+.thumb-text{position:absolute;left:6%;top:50%;transform:translateY(-50%);max-width:62%;font-weight:900;text-transform:uppercase;line-height:.98;letter-spacing:.01em;color:#f5f7fa;text-shadow:0 3px 14px rgba(0,0,0,.65);overflow-wrap:anywhere}
+.thumb .dur{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.82);color:#fff;font-size:12px;font-weight:700;border-radius:5px;padding:2px 6px}
+.thumb.small-preview{width:180px}
+.thumb.small-preview .thumb-text{font-size:15px}
+.thumb.small-preview .dur{font-size:9px;right:5px;bottom:5px;padding:1px 4px}
+.preview-row{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;margin-top:16px}
+.preview-row figure{margin:0}
+.preview-row figcaption{font-size:12px;color:var(--muted);margin-top:7px;font-weight:700}
+.checks{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:9px}
+.checks li{display:flex;gap:10px;font-size:14.5px;background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:11px 13px}
+.checks .ic{font-weight:900;flex:none}
+.checks .ok{color:var(--green)} .checks .warn{color:var(--amber)} .checks .bad{color:var(--red)}
+.checks small{display:block;color:var(--muted)}
+
+/* Sprint */
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.role{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px}
+.role .n{font-size:12px;font-weight:850;color:var(--amber);letter-spacing:.08em}
+.role h3{margin:5px 0 5px;font-size:15.5px}
+.role p{margin:0;color:var(--muted);font-size:13px}
+.role.orch{border-color:rgba(245,166,35,.55);background:rgba(245,166,35,.06)}
+.pipeline{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:6px}
+.stage{position:relative;padding:16px 14px 4px;text-align:left}
+.stage::before{content:"";position:absolute;top:7px;left:0;right:0;height:3px;background:#23406f}
+.stage:first-child::before{left:14px}.stage:last-child::before{right:14px}
+.stage .dot{position:absolute;top:0;left:14px;width:17px;height:17px;border-radius:50%;background:var(--panel);border:3px solid var(--teal);z-index:1}
+.stage.gate .dot{border-color:var(--amber);background:var(--amber)}
+.stage h4{margin:12px 0 4px;font-size:14px}
+.stage p{margin:0;color:var(--muted);font-size:12.5px}
+.gate-tag{display:inline-block;margin-top:8px;font-size:11px;font-weight:850;letter-spacing:.05em;text-transform:uppercase;color:#1a1200;background:var(--amber);border-radius:6px;padding:3px 8px}
+
+footer{border-top:1px solid var(--line);padding-top:26px;color:var(--muted);font-size:14px}
+.principles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.principles div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.principles strong{color:var(--ink);display:block;margin-bottom:4px;font-size:14.5px}
+.principles p{margin:0;font-size:13px}
+
+/* Channel analyzer */
+.an-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.an-step{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px}
+.an-step b{color:var(--amber);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.an-step h3{margin:6px 0 4px;font-size:16px}.an-step p{margin:0;color:var(--muted);font-size:13.5px}
+.an-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:26px}
+.an-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.an-fields .full{grid-column:1/-1}
+.an-sub{font-size:13px;font-weight:850;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:22px 0 12px}
+.an-sub:first-child{margin-top:0}
+.an-result{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px;min-height:320px}
+.an-result h3{margin:0 0 4px;font-size:20px;overflow-wrap:anywhere}
+.an-result .muted{color:var(--muted);font-size:14px}
+.an-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.an-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px}
+.an-card .v{font-size:23px;font-weight:850;line-height:1.15;font-variant-numeric:tabular-nums}
+.an-card .l{color:var(--muted);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-top:3px}
+.an-h{font-size:13px;font-weight:850;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);margin:22px 0 10px}
+.an-list{margin:0;padding-left:19px;display:grid;gap:7px;font-size:14.5px;color:#dbe6f7}
+.cmp{margin-bottom:14px}.cmp-top{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;margin-bottom:6px;flex-wrap:wrap}
+.cmp-top span{color:var(--muted)}
+.cmp-bar{display:grid;grid-template-columns:74px 1fr 76px;gap:9px;align-items:center;font-size:12.5px;margin-bottom:5px}
+.cmp-bar .who{color:var(--muted);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmp-bar .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.cmp-track{height:10px;background:#16294d;border-radius:99px;overflow:hidden}
+.cmp-track i{display:block;height:100%;border-radius:99px;background:var(--amber)}
+.cmp-track i.rival{background:var(--blue)}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.plan div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.plan .v{font-size:24px;font-weight:850;color:var(--teal)}
+.plan p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.ideas{display:grid;gap:10px}
+.idea{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}
+.idea .score{flex:none;width:52px;height:52px;border-radius:12px;background:rgba(245,166,35,.12);border:1px solid rgba(245,166,35,.45);color:var(--amber);display:grid;place-items:center;font-weight:900;font-size:17px}
+.idea h4{margin:0 0 4px;font-size:15.5px}.idea p{margin:0;color:var(--muted);font-size:13.5px}
+.an-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.an-error{color:var(--red);font-size:14px;font-weight:700;min-height:20px;margin:10px 0 0}
+@media(max-width:860px){.an-grid{grid-template-columns:1fr}.an-steps{grid-template-columns:1fr}}
+@media(max-width:520px){.an-fields,.an-cards,.plan{grid-template-columns:1fr}.cmp-bar{grid-template-columns:58px 1fr 64px}}
+@media(max-width:1020px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .roles{grid-template-columns:repeat(2,1fr)}
+  .pipeline{grid-template-columns:repeat(3,1fr);gap:18px 0}
+  .principles{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:860px){
+  .shell{display:block}
+  .sidebar{display:none}
+  .topbar{display:block;position:sticky;top:0;z-index:20;background:rgba(8,20,43,.96);border-bottom:1px solid var(--line);padding:12px 16px 10px}
+  .topbar .brand{padding:0 0 10px}
+  .topnav{display:flex;gap:6px;flex-wrap:wrap}
+  .topnav a{min-height:40px;display:inline-flex;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);font-size:13.5px;font-weight:700}
+  .topnav a.active{color:#1a1200;background:var(--amber);border-color:var(--amber)}
+  .main{padding:22px 16px 40px}
+  .grid2,.sim-grid,.calc-grid,.topic-grid,.thumb-grid{grid-template-columns:1fr}
+  .stat-row{grid-template-columns:repeat(2,1fr)}
+  section.tool{scroll-margin-top:118px}
+}
+@media(max-width:480px){
+  .kpis{grid-template-columns:1fr 1fr;gap:10px}
+  .kpi{padding:15px}.kpi .value{font-size:30px}
+  .roles{grid-template-columns:1fr}
+  .pipeline{grid-template-columns:1fr 1fr}
+  .principles{grid-template-columns:1fr}
+  .score-box{flex-direction:column;align-items:flex-start;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark" aria-hidden="true">A</div>
+      <div><strong>Agent + YouTube<br>Growth</strong><span>Public dashboard</span></div>
+    </div>
+    <nav class="nav" aria-label="Dashboard sections">
+      <a href="#overview" class="active"><span class="ico" aria-hidden="true">▦</span>Overview</a>
+      <a href="#analyzer"><span class="ico" aria-hidden="true">◎</span>Channel Analyzer</a>
+      <a href="#simulator"><span class="ico" aria-hidden="true">⚙</span>Fleet Simulator</a>
+      <a href="#calculator"><span class="ico" aria-hidden="true">◎</span>Monetization Calculator</a>
+      <a href="#topic"><span class="ico" aria-hidden="true">✦</span>Topic Scorer</a>
+      <a href="#thumbnail"><span class="ico" aria-hidden="true">▣</span>Thumbnail Checker</a>
+      <a href="#sprint"><span class="ico" aria-hidden="true">➜</span>Growth Sprint</a>
+    </nav>
+    <div class="side-note">
+      <span class="pill"><i></i>Free to use</span>
+      <p style="margin-top:10px">No login. No account. Every tool on this page runs in your browser — your inputs never leave your device.</p>
+    </div>
+  </aside>
+
+  <div>
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark" aria-hidden="true">A</div>
+        <div><strong>Agent + YouTube Growth</strong><span>Public dashboard</span></div>
+      </div>
+      <nav class="topnav" aria-label="Dashboard sections">
+        <a href="#overview" class="active">Overview</a>
+        <a href="#analyzer">Analyzer</a>
+        <a href="#simulator">Simulator</a>
+        <a href="#calculator">Calculator</a>
+        <a href="#topic">Topic Scorer</a>
+        <a href="#thumbnail">Thumbnail</a>
+        <a href="#sprint">Sprint</a>
+      </nav>
+    </header>
+
+    <main class="main">
+      <!-- OVERVIEW -->
+      <div id="overview" style="scroll-margin-top:120px">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">Agent Fleet × YAGA</p>
+            <h1>Paste your channel.<br>Get your <em>next 100,000 views</em> plan.</h1>
+            <p class="lede">A free public dashboard for creators: audit your current videos, compare against a competitor channel, see exactly what the next 100,000 genuine views require, and get scored content ideas to make next. No sign-up, nothing to install.</p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn primary" href="#analyzer">Analyze my channel</a>
+            <a class="btn" href="#calculator">Check monetization</a>
+          </div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi"><div class="label">Concurrent agents proven</div><div class="value amber">500</div><div class="sub">Tested at 5 / 20 / 50 / 100 / 500</div><div class="bar"><i style="width:100%;background:var(--amber)"></i></div></div>
+          <div class="kpi"><div class="label">Total running cost</div><div class="value teal">$0</div><div class="sub">Free &amp; open-source first, always</div><div class="bar"><i style="width:100%;background:var(--teal)"></i></div></div>
+          <div class="kpi"><div class="label">Tasks lost in chaos test</div><div class="value green">0</div><div class="sub">SIGKILL recovery, every task verified</div><div class="bar"><i style="width:100%;background:var(--green)"></i></div></div>
+          <div class="kpi"><div class="label">YAGA test suite</div><div class="value blue">13<small>/13</small></div><div class="sub">Growth Sprint engine, all passing</div><div class="bar"><i style="width:100%;background:var(--blue)"></i></div></div>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <h3>⚙ Agent Fleet</h3>
+            <p>Stdlib-only Python + SQLite autonomous multi-agent infrastructure. No paid services, no heavy frameworks — it runs anywhere, including old hardware.</p>
+            <ul class="facts">
+              <li>Proven at 5, 20, 50, 100 and 500 concurrent lightweight agents</li>
+              <li>SIGKILL chaos recovery with 0 lost tasks</li>
+              <li>Mixed LLM + browser worker pools</li>
+              <li>Docker deployment verified end-to-end</li>
+            </ul>
+            <div class="tagrow"><span class="tag">Python stdlib</span><span class="tag">SQLite</span><span class="tag">Docker</span><span class="tag">Local-first</span></div>
+          </div>
+          <div class="card">
+            <h3>▶ YAGA — YouTube Audience Growth Automation</h3>
+            <p>Read-only analytics and a Growth Sprint engine that plans real content for a genuine audience — with a human approving every external action.</p>
+            <ul class="facts">
+              <li>Monetization threshold tracking, including the 2027-02-01 YPP changes</li>
+              <li>Orchestrator + 7 specialist agents</li>
+              <li>Approval gates before anything is published</li>
+              <li>Queue, leases, retries and a dead-letter queue for reliability</li>
+            </ul>
+            <div class="tagrow"><span class="tag">Read-only analytics</span><span class="tag">Approval gates</span><span class="tag">13/13 tests</span><span class="tag">Genuine audience only</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHANNEL ANALYZER -->
+      <section class="tool" id="analyzer">
+        <div class="sec-head">
+          <div><h2>Channel Growth Analyzer</h2>
+          <p>Paste your channel link and the numbers shown on your channel page. You get an audit of your current videos, a competitor comparison, a concrete next-100,000-views plan, and scored content suggestions.</p></div>
+          <span class="badge">Free · No login</span>
+        </div>
+
+        <div class="an-steps">
+          <div class="an-step"><b>Step 1</b><h3>Paste your channel link</h3><p>Your @handle or full youtube.com channel URL.</p></div>
+          <div class="an-step"><b>Step 2</b><h3>Add your public numbers</h3><p>Subscribers, total views and video count are on your channel's About section — 30 seconds to copy.</p></div>
+          <div class="an-step"><b>Step 3</b><h3>Get the plan</h3><p>Audit, competitor gap, videos needed, weekly cadence and your next topics — ready to copy or download.</p></div>
+        </div>
+
+        <div class="an-grid">
+          <form id="an-form" novalidate>
+            <p class="an-sub">Your channel</p>
+            <div class="an-fields">
+              <div class="full"><label class="field" for="an-link">Channel link or @handle</label>
+                <input type="text" id="an-link" value="@misaalstudiourdu" placeholder="youtube.com/@yourchannel" autocomplete="off">
+                <div class="hint">Example channel pre-filled so you can see a real report — replace it with yours.</div></div>
+              <div class="full"><label class="field" for="an-niche">What is your channel about?</label>
+                <input type="text" id="an-niche" value="engineering, mega projects, everyday science" placeholder="e.g. cooking, football tactics, phone reviews" maxlength="120">
+                <div class="hint">Used to generate your content suggestions. Separate topics with commas.</div></div>
+              <div><label class="field" for="an-subs">Subscribers</label>
+                <input type="number" id="an-subs" min="0" value="23" inputmode="numeric"></div>
+              <div><label class="field" for="an-views">Total channel views</label>
+                <input type="number" id="an-views" min="0" value="9700" inputmode="numeric"></div>
+              <div><label class="field" for="an-videos">Videos published</label>
+                <input type="number" id="an-videos" min="1" value="15" inputmode="numeric"></div>
+              <div><label class="field" for="an-median">Median views per video</label>
+                <input type="number" id="an-median" min="0" value="238" inputmode="numeric">
+                <div class="hint">Your typical video — not the best, not the worst.</div></div>
+              <div class="full"><label class="field" for="an-best-title">Your best video title</label>
+                <input type="text" id="an-best-title" value="Panama Canal" maxlength="120"></div>
+              <div><label class="field" for="an-best-views">Best video views</label>
+                <input type="number" id="an-best-views" min="0" value="2624" inputmode="numeric"></div>
+              <div><label class="field" for="an-cadence">Videos you can publish / week</label>
+                <input type="number" id="an-cadence" min="0.25" step="0.25" value="2" inputmode="decimal"></div>
+            </div>
+
+            <p class="an-sub">Competitor channel <span style="color:var(--muted);text-transform:none;letter-spacing:0">(optional — a channel you want to catch)</span></p>
+            <div class="an-fields">
+              <div class="full"><label class="field" for="cp-link">Competitor link or @handle</label>
+                <input type="text" id="cp-link" placeholder="youtube.com/@competitor" autocomplete="off"></div>
+              <div><label class="field" for="cp-subs">Their subscribers</label>
+                <input type="number" id="cp-subs" min="0" placeholder="0" inputmode="numeric"></div>
+              <div><label class="field" for="cp-views">Their total views</label>
+                <input type="number" id="cp-views" min="0" placeholder="0" inputmode="numeric"></div>
+              <div><label class="field" for="cp-videos">Their videos</label>
+                <input type="number" id="cp-videos" min="0" placeholder="0" inputmode="numeric"></div>
+              <div><label class="field" for="cp-median">Their median views / video</label>
+                <input type="number" id="cp-median" min="0" placeholder="0" inputmode="numeric"></div>
+            </div>
+
+            <button class="btn primary" type="submit" style="width:100%;margin-top:22px;min-height:50px;font-size:16px">Analyze my channel →</button>
+            <p class="an-error" id="an-error" role="alert"></p>
+            <p class="hint">Analysis runs instantly in your browser. Nothing you type is uploaded or stored. Plans are estimates from the numbers you enter — genuine views only, never guaranteed.</p>
+          </form>
+
+          <div class="an-result" id="an-result" aria-live="polite">
+            <h3>Your report will appear here</h3>
+            <p class="muted">The example channel is already filled in — press <strong style="color:var(--ink)">Analyze my channel</strong> to see a full audit, competitor comparison, next-100k plan and content ideas. Then swap in your own link and numbers.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIMULATOR -->
+      <section class="tool" id="simulator">
+        <div class="sec-head">
+          <div><h2>Agent Fleet Simulator</h2>
+          <p>Pick a fleet size and a workload, then watch the queue drain. This is a browser demo simulation of how the fleet behaves — not live server data.</p></div>
+          <span class="badge">Browser demo</span>
+        </div>
+        <div class="sim-grid">
+          <div>
+            <span class="field" id="fleet-label">Fleet size (agents)</span>
+            <div class="seg" role="group" aria-labelledby="fleet-label" id="fleet-seg">
+              <button type="button" data-fleet="5" aria-pressed="false">5</button>
+              <button type="button" data-fleet="20" aria-pressed="false">20</button>
+              <button type="button" data-fleet="50" aria-pressed="true">50</button>
+              <button type="button" data-fleet="100" aria-pressed="false">100</button>
+              <button type="button" data-fleet="500" aria-pressed="false">500</button>
+            </div>
+            <div class="slider-row">
+              <div class="lab"><label for="task-count">Tasks in queue</label><output id="task-out">400</output></div>
+              <input type="range" id="task-count" min="20" max="2000" step="20" value="400">
+              <div class="desc">Each task is leased to one agent; failures retry automatically.</div>
+            </div>
+            <button class="btn primary" id="run-sim" type="button" style="width:100%;margin-top:12px">▶ Run simulation</button>
+            <p class="hint" style="margin-top:10px">In the real fleet these runs are verified task-by-task — including a SIGKILL chaos test that recovered with 0 lost tasks.</p>
+          </div>
+          <div>
+            <div class="stat-row">
+              <div class="stat"><div class="v" id="st-done">0</div><div class="l">Completed</div></div>
+              <div class="stat"><div class="v" id="st-queue">400</div><div class="l">In queue</div></div>
+              <div class="stat"><div class="v" id="st-retry">0</div><div class="l">Retried</div></div>
+              <div class="stat"><div class="v" id="st-time">0.0s</div><div class="l">Elapsed</div></div>
+            </div>
+            <div class="progress" aria-hidden="true"><i id="sim-progress"></i></div>
+            <div class="agents" id="agents" aria-label="Agent activity grid"></div>
+            <canvas class="chart" id="sim-chart" width="900" height="300" aria-label="Chart of tasks completed over time"></canvas>
+            <p class="sim-status" id="sim-status">Choose a fleet size and press <strong>Run simulation</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CALCULATOR -->
+      <section class="tool" id="calculator">
+        <div class="sec-head">
+          <div><h2>YouTube Monetization Calculator</h2>
+          <p>Enter your channel's numbers to see exactly how far you are from full YouTube Partner Program eligibility — today, and under the higher bar from 1 February 2027.</p></div>
+          <span class="badge tealb">Estimates labelled</span>
+        </div>
+        <div class="calc-grid">
+          <div class="inputs">
+            <div><label class="field" for="in-subs">Subscribers</label>
+              <input type="number" id="in-subs" min="0" value="250" inputmode="numeric"></div>
+            <div><label class="field" for="in-hours">Qualified watch hours (last 365 days)</label>
+              <input type="number" id="in-hours" min="0" value="900" inputmode="numeric">
+              <div class="hint">Public long-form watch hours that count toward YPP.</div></div>
+            <div><label class="field" for="in-shorts">Qualified Shorts views (last 90 days)</label>
+              <input type="number" id="in-shorts" min="0" value="120000" inputmode="numeric"></div>
+            <div><label class="field" for="in-avd">Your average view duration (minutes)</label>
+              <input type="number" id="in-avd" min="0.1" step="0.1" value="4" inputmode="decimal">
+              <div class="hint">Used to estimate how many more views the watch-hours path needs.</div></div>
+          </div>
+          <div>
+            <div class="tier">
+              <h3>Current full tier <span class="pill" id="cur-state">In progress</span></h3>
+              <div class="req">1,000 subscribers <strong>and</strong> (4,000 qualified watch hours <strong>or</strong> 10M qualified Shorts views)</div>
+              <div id="cur-meters"></div>
+            </div>
+            <div class="tier">
+              <h3>From 1 Feb 2027 <span class="pill" id="next-state">In progress</span></h3>
+              <div class="req">1,000 subscribers <strong>and</strong> (8,000 qualified watch hours <strong>or</strong> 20M qualified Shorts views)</div>
+              <div id="next-meters"></div>
+            </div>
+            <div class="verdict" id="calc-verdict" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOPIC SCORER -->
+      <section class="tool" id="topic">
+        <div class="sec-head">
+          <div><h2>Topic Scorer</h2>
+          <p>Score a video idea before you spend hours making it. Curiosity gets the click, visuals hold attention, evergreen value keeps it earning views for years.</p></div>
+          <span class="badge tealb">Weighted score / 10</span>
+        </div>
+        <div class="topic-grid">
+          <div>
+            <label class="field" for="topic-input">Video topic</label>
+            <input type="text" id="topic-input" placeholder="e.g. Why the ocean floor is covered in cables" maxlength="140">
+            <div class="chips" aria-label="Example topics">
+              <button type="button" class="chip">Why giant ships keep getting stuck</button>
+              <button type="button" class="chip">The hidden city beneath every airport</button>
+              <button type="button" class="chip">How a letter travels 10,000 miles overnight</button>
+            </div>
+            <div style="margin-top:20px">
+              <div class="slider-row">
+                <div class="lab"><label for="s-curiosity">Curiosity</label><output id="o-curiosity">7</output></div>
+                <input type="range" id="s-curiosity" min="1" max="10" step="1" value="7">
+                <div class="desc">Would a stranger stop scrolling and need the answer? (40% of score)</div>
+              </div>
+              <div class="slider-row">
+                <div class="lab"><label for="s-visual">Visual potential</label><output id="o-visual">7</output></div>
+                <input type="range" id="s-visual" min="1" max="10" step="1" value="7">
+                <div class="desc">Maps, diagrams, scale reveals — can you show it, not just say it? (35%)</div>
+              </div>
+              <div class="slider-row">
+                <div class="lab"><label for="s-evergreen">Evergreen value</label><output id="o-evergreen">7</output></div>
+                <input type="range" id="s-evergreen" min="1" max="10" step="1" value="7">
+                <div class="desc">Will people still search for this in two years? (25%)</div>
+              </div>
+            </div>
+            <div class="score-box">
+              <div class="score-num" id="topic-score">7.0<small>/10</small></div>
+              <div><h3 id="topic-verdict">Strong candidate</h3><p id="topic-why">Balanced across all three factors.</p></div>
+            </div>
+            <ul class="tips" id="topic-tips"></ul>
+            <button class="btn primary" id="add-topic" type="button" style="margin-top:18px">＋ Add to ranked list</button>
+          </div>
+          <div>
+            <label class="field">Your ranked topics</label>
+            <div class="empty" id="ranked-empty">Nothing here yet.<br>Score a topic and add it — build a shortlist, then make the top one first.</div>
+            <ol class="ranked" id="ranked-list"></ol>
+            <p class="hint" style="margin-top:12px">Your list lives only in this page. Refreshing clears it — nothing is uploaded anywhere.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- THUMBNAIL -->
+      <section class="tool" id="thumbnail">
+        <div class="sec-head">
+          <div><h2>Thumbnail Checker</h2>
+          <p>The thumbnail earns the click; the title explains it. They should complement each other, never repeat. Check yours at full size and at feed size.</p></div>
+          <span class="badge">Live preview</span>
+        </div>
+        <div class="thumb-grid">
+          <div>
+            <label class="field" for="thumb-title">Video title</label>
+            <input type="text" id="thumb-title" value="Why Giant Ships Keep Getting Stuck" maxlength="100">
+            <div style="height:14px"></div>
+            <label class="field" for="thumb-text">Thumbnail text</label>
+            <input type="text" id="thumb-text" value="WORLD STOPPED" maxlength="40">
+            <div class="hint">Ideal: 0–5 big words. One focal object, one curiosity gap.</div>
+            <div class="score-box">
+              <div class="score-num" id="thumb-score">—<small>/100</small></div>
+              <div><h3 id="thumb-verdict">Checking…</h3><p id="thumb-why"></p></div>
+            </div>
+            <ul class="checks" id="thumb-checks"></ul>
+          </div>
+          <div>
+            <div class="thumb" aria-label="Large thumbnail preview">
+              <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="640" height="360" fill="#071126"/>
+                <path d="M0 290 Q160 250 320 285 T640 275 V360 H0 Z" fill="#0d2b4d"/>
+                <path d="M0 315 Q180 285 360 312 T640 305 V360 H0 Z" fill="#123a66"/>
+                <g transform="rotate(-14 470 190)">
+                  <rect x="360" y="168" width="230" height="34" rx="6" fill="#f5a623"/>
+                  <rect x="392" y="140" width="52" height="28" rx="4" fill="#2dd4bf"/>
+                  <rect x="452" y="140" width="52" height="28" rx="4" fill="#e63946"/>
+                  <rect x="512" y="140" width="52" height="28" rx="4" fill="#f5f7fa"/>
+                  <rect x="548" y="118" width="34" height="50" rx="4" fill="#dbe6f7"/>
+                </g>
+                <circle cx="560" cy="70" r="26" fill="none" stroke="#2dd4bf" stroke-width="5"/>
+                <path d="M545 70 h30 M560 55 v30" stroke="#2dd4bf" stroke-width="5"/>
+              </svg>
+              <div class="thumb-text" id="preview-text" style="font-size:clamp(30px,4.6vw,54px)">WORLD STOPPED</div>
+              <span class="dur">12:47</span>
+            </div>
+            <div class="preview-row">
+              <figure>
+                <div class="thumb small-preview" aria-label="Small feed-size thumbnail preview">
+                  <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <rect width="640" height="360" fill="#071126"/>
+                    <path d="M0 290 Q160 250 320 285 T640 275 V360 H0 Z" fill="#0d2b4d"/>
+                    <g transform="rotate(-14 470 190)">
+                      <rect x="360" y="168" width="230" height="34" rx="6" fill="#f5a623"/>
+                      <rect x="392" y="140" width="52" height="28" rx="4" fill="#2dd4bf"/>
+                      <rect x="452" y="140" width="52" height="28" rx="4" fill="#e63946"/>
+                      <rect x="548" y="118" width="34" height="50" rx="4" fill="#dbe6f7"/>
+                    </g>
+                  </svg>
+                  <div class="thumb-text" id="preview-text-small">WORLD STOPPED</div>
+                  <span class="dur">12:47</span>
+                </div>
+                <figcaption>Feed size — can you still read it?</figcaption>
+              </figure>
+              <p style="color:var(--muted);font-size:14px;max-width:300px;margin:0">Most impressions happen small, next to competing videos. If the words and the subject don't read at this size, simplify before you publish. Keep the bottom-right corner clear for the duration badge.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SPRINT -->
+      <section class="tool" id="sprint">
+        <div class="sec-head">
+          <div><h2>Growth Sprint Board</h2>
+          <p>How YAGA runs a week: an orchestrator coordinates seven specialists, and a human approves at the gates before anything reaches the public.</p></div>
+          <span class="badge tealb">Human-approved</span>
+        </div>
+        <div class="roles">
+          <div class="role orch"><div class="n">ORCHESTRATOR</div><h3>Sprint Coordinator</h3><p>Owns the queue, leases, retries and deadlines. Routes work, recovers failures, reports evidence.</p></div>
+          <div class="role"><div class="n">SPECIALIST 1</div><h3>Topic Strategist</h3><p>Ranks ideas by curiosity, visual potential and evergreen value.</p></div>
+          <div class="role"><div class="n">SPECIALIST 2</div><h3>Script Writer</h3><p>Turns the approved topic into a structured, sourced script.</p></div>
+          <div class="role"><div class="n">SPECIALIST 3</div><h3>Visual Designer</h3><p>Maps, diagrams and 3D-style reveals that show the system.</p></div>
+          <div class="role"><div class="n">SPECIALIST 4</div><h3>Packaging</h3><p>Title and thumbnail variants built to complement, not repeat.</p></div>
+          <div class="role"><div class="n">SPECIALIST 5</div><h3>Distribution</h3><p>Prepares posts and drafts — never publishes without approval.</p></div>
+          <div class="role"><div class="n">SPECIALIST 6</div><h3>Quality Assurance</h3><p>Fact-checks claims, verifies figures, blocks clickbait drift.</p></div>
+          <div class="role"><div class="n">SPECIALIST 7</div><h3>Analytics</h3><p>Read-only metrics: CTR, retention, subs per 1k views, watch hours.</p></div>
+        </div>
+        <div class="pipeline">
+          <div class="stage"><span class="dot"></span><h4>1 · Research</h4><p>Topics ranked with scored evidence.</p></div>
+          <div class="stage gate"><span class="dot"></span><h4>2 · Topic approval</h4><p>A human picks what gets made.</p><span class="gate-tag">Approval gate</span></div>
+          <div class="stage"><span class="dot"></span><h4>3 · Produce</h4><p>Script, visuals and packaging drafted.</p></div>
+          <div class="stage"><span class="dot"></span><h4>4 · QA review</h4><p>Facts, figures and claims verified.</p></div>
+          <div class="stage gate"><span class="dot"></span><h4>5 · Publish approval</h4><p>Nothing goes public unapproved.</p><span class="gate-tag">Approval gate</span></div>
+          <div class="stage"><span class="dot"></span><h4>6 · Measure</h4><p>Results feed the next sprint's ranking.</p></div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="principles">
+          <div><strong>$0 by design</strong><p>Free and open-source first. If it costs money, it needs a very good reason.</p></div>
+          <div><strong>Local-first</strong><p>Runs on your own hardware, including older machines. Your data stays yours.</p></div>
+          <div><strong>Measurable evidence</strong><p>Every milestone is a number you can check — tests, benchmarks, verified tasks.</p></div>
+          <div><strong>Genuine audience only</strong><p>Real viewers, real watch time. Never fake views, bots or engagement.</p></div>
+        </div>
+        <p>Agent Fleet + YAGA — a public dashboard you can open from any shared link. No login, no tracking, and everything you type into the tools above stays in your browser.</p>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function fmt(n){return Math.round(n).toLocaleString("en-US")}
+function clamp(n,a,b){return Math.max(a,Math.min(b,n))}
+
+/* ---------- Nav active state ---------- */
+var links=document.querySelectorAll(".nav a,.topnav a");
+var sections=["overview","analyzer","simulator","calculator","topic","thumbnail","sprint"];
+function setActive(id){
+  links.forEach(function(a){a.classList.toggle("active",a.getAttribute("href")==="#"+id)});
+}
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting)setActive(e.target.id)});
+  },{rootMargin:"-30% 0px -55% 0px"});
+  sections.forEach(function(id){var el=$(id);if(el)io.observe(el)});
+}
+
+/* ---------- Fleet simulator ---------- */
+var fleet=50, simTimer=null, history=[];
+var seg=$("fleet-seg"), agentsEl=$("agents");
+function renderAgents(){
+  agentsEl.innerHTML="";
+  for(var i=0;i<fleet;i++){
+    var d=document.createElement("div");
+    d.className="agent"+(fleet>150?" small":"");
+    agentsEl.appendChild(d);
+  }
+}
+seg.addEventListener("click",function(e){
+  var b=e.target.closest("button[data-fleet]"); if(!b)return;
+  fleet=parseInt(b.getAttribute("data-fleet"),10);
+  seg.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+  renderAgents(); resetSim();
+});
+$("task-count").addEventListener("input",function(){
+  $("task-out").textContent=fmt(+this.value);
+  if(!simTimer){$("st-queue").textContent=fmt(+this.value)}
+});
+function drawChart(total){
+  var c=$("sim-chart"),ctx=c.getContext("2d");
+  var W=c.width,H=c.height,pad=34;
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle="#1c335c";ctx.lineWidth=1;ctx.fillStyle="#7288ad";ctx.font="20px sans-serif";
+  for(var g=0;g<=4;g++){
+    var y=pad+(H-pad*1.6)*g/4;
+    ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(W-14,y);ctx.stroke();
+    ctx.fillText(fmt(total*(1-g/4)),2,y+6);
+  }
+  if(history.length<2)return;
+  var maxT=history[history.length-1].t||1;
+  ctx.beginPath();
+  history.forEach(function(p,i){
+    var x=pad+(W-pad-18)*(p.t/maxT);
+    var y=pad+(H-pad*1.6)*(1-p.done/total);
+    if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  });
+  ctx.strokeStyle="#2dd4bf";ctx.lineWidth=4;ctx.lineJoin="round";ctx.stroke();
+  ctx.lineTo(pad+(W-pad-18),H-pad*0.6);ctx.lineTo(pad,H-pad*0.6);ctx.closePath();
+  ctx.fillStyle="rgba(45,212,191,.14)";ctx.fill();
+  ctx.fillStyle="#9db1d1";ctx.fillText("tasks completed over time",pad+6,26);
+}
+function resetSim(){
+  if(simTimer){clearInterval(simTimer);simTimer=null}
+  history=[];
+  $("st-done").textContent="0";$("st-retry").textContent="0";$("st-time").textContent="0.0s";
+  $("st-queue").textContent=fmt(+$("task-count").value);
+  $("sim-progress").style.width="0%";
+  $("run-sim").disabled=false;$("run-sim").textContent="▶ Run simulation";
+  drawChart(+$("task-count").value);
+}
+$("run-sim").addEventListener("click",function(){
+  var total=+$("task-count").value, done=0, retried=0, start=Date.now();
+  history=[{t:0,done:0}];
+  this.disabled=true;this.textContent="Running…";
+  var dots=agentsEl.children;
+  for(var i=0;i<dots.length;i++)dots[i].className="agent"+(fleet>150?" small":"");
+  /* Larger fleets drain faster; duration stays watchable (1.6s–5s). */
+  var ticks=clamp(Math.round(1400/Math.sqrt(fleet))+22,26,90);
+  var perTick=total/ticks, carry=0, tick=0;
+  $("sim-status").innerHTML="<strong>"+fleet+" agents</strong> leasing tasks from the queue…";
+  simTimer=setInterval(function(){
+    tick++; carry+=perTick*(0.75+Math.random()*0.6);
+    var step=Math.min(Math.floor(carry),total-done); carry-=step; done+=step;
+    if(Math.random()<0.45&&done<total)retried+=Math.max(1,Math.round(step*0.04));
+    var elapsed=(Date.now()-start)/1000;
+    history.push({t:elapsed,done:done});
+    $("st-done").textContent=fmt(done);
+    $("st-queue").textContent=fmt(total-done);
+    $("st-retry").textContent=fmt(retried);
+    $("st-time").textContent=elapsed.toFixed(1)+"s";
+    $("sim-progress").style.width=(done/total*100)+"%";
+    var busy=done>=total?0:clamp(Math.round(fleet*(0.55+Math.random()*0.45)),1,fleet);
+    for(var i=0;i<dots.length;i++){
+      dots[i].className="agent"+(fleet>150?" small":"")+(done>=total?" done":(i<busy?" busy":""));
+    }
+    drawChart(total);
+    if(done>=total){
+      clearInterval(simTimer);simTimer=null;
+      var rate=Math.round(total/Math.max(elapsed,0.1));
+      $("sim-status").innerHTML="✅ <strong>"+fmt(total)+" / "+fmt(total)+" tasks completed</strong> by "+fleet+" agents in "+elapsed.toFixed(1)+"s (~"+fmt(rate)+" tasks/sec in this demo), "+fmt(retried)+" retried, <strong>0 lost</strong>.";
+      var btn=$("run-sim");btn.disabled=false;btn.textContent="▶ Run again";
+    }
+  },55);
+});
+renderAgents(); resetSim();
+
+/* ---------- Monetization calculator ---------- */
+function meter(label,have,need,unit,barClass){
+  var pct=clamp(have/need*100,0,100), left=Math.max(0,need-have);
+  var right=left<=0?"<b class='green'>Reached ✓</b>":"<span>"+fmt(left)+" "+unit+" to go</span>";
+  return "<div class='meter'><div class='meter-top'><span>"+label+" — <b>"+fmt(have)+"</b> / "+fmt(need)+"</span>"+right+"</div>"+
+    "<div class='track'><i class='"+barClass+"' style='width:"+pct+"%'></i></div></div>";
+}
+function calc(){
+  var subs=Math.max(0,+$("in-subs").value||0),
+      hours=Math.max(0,+$("in-hours").value||0),
+      shorts=Math.max(0,+$("in-shorts").value||0),
+      avd=Math.max(0.1,+$("in-avd").value||0.1);
+  function tier(hNeed,sNeed){
+    return meter("Subscribers",subs,1000,"subs","")+
+           meter("Watch hours (365d)",hours,hNeed,"hours","tealbar")+
+           meter("Shorts views (90d)",shorts,sNeed,"views","bluebar");
+  }
+  $("cur-meters").innerHTML=tier(4000,10000000);
+  $("next-meters").innerHTML=tier(8000,20000000);
+  var curOK=subs>=1000&&(hours>=4000||shorts>=10000000);
+  var nextOK=subs>=1000&&(hours>=8000||shorts>=20000000);
+  $("cur-state").textContent=curOK?"Eligible ✓":"In progress";
+  $("next-state").textContent=nextOK?"Eligible ✓":"In progress";
+  var v=$("calc-verdict");
+  if(nextOK){
+    v.innerHTML="<strong>You're clear of both bars.</strong> You meet the current full tier and the higher 1 Feb 2027 tier. Keep publishing — eligibility is reviewed on a rolling window.";
+    return;
+  }
+  if(curOK){
+    var hLeft=Math.max(0,8000-hours), viewsEst=Math.ceil(hLeft*60/avd);
+    v.innerHTML="<strong>You meet the current full tier.</strong> For the 1 Feb 2027 bar you still need <strong>"+fmt(Math.max(0,1000-subs))+" subs</strong> and either <strong>"+fmt(hLeft)+" more watch hours</strong> (an estimated ~"+fmt(viewsEst)+" views at "+avd+" min average view duration) or <strong>"+fmt(Math.max(0,20000000-shorts))+" more Shorts views</strong>. Estimates, not guarantees.";
+    return;
+  }
+  var subsLeft=Math.max(0,1000-subs), hoursLeft=Math.max(0,4000-hours),
+      shortsLeft=Math.max(0,10000000-shorts), estViews=Math.ceil(hoursLeft*60/avd);
+  var hoursPct=hours/4000, shortsPct=shorts/10000000;
+  var path=hoursPct>=shortsPct
+    ? "Your closest path is <strong>watch hours</strong>: an estimated ~"+fmt(estViews)+" more views at "+avd+" min average view duration would cover the remaining "+fmt(hoursLeft)+" hours."
+    : "Your closest path is <strong>Shorts</strong>: "+fmt(shortsLeft)+" more qualified Shorts views in a 90-day window. Pair Shorts discovery with long-form videos so subscribers also build watch hours.";
+  v.innerHTML="<strong>Current tier:</strong> "+fmt(subsLeft)+" subscribers to go, plus "+fmt(hoursLeft)+" watch hours <em>or</em> "+fmt(shortsLeft)+" Shorts views. "+path+" All figures are estimates based on the numbers you entered.";
+}
+["in-subs","in-hours","in-shorts","in-avd"].forEach(function(id){$(id).addEventListener("input",calc)});
+calc();
+
+/* ---------- Topic scorer ---------- */
+var ranked=[];
+function topicScore(){
+  var c=+$("s-curiosity").value,v=+$("s-visual").value,e=+$("s-evergreen").value;
+  $("o-curiosity").textContent=c;$("o-visual").textContent=v;$("o-evergreen").textContent=e;
+  var score=c*0.4+v*0.35+e*0.25;
+  $("topic-score").innerHTML=score.toFixed(1)+"<small>/10</small>";
+  var verdict,why;
+  if(score>=8.5){verdict="Make this first";why="High curiosity with the visuals to hold attention — a flagship candidate."}
+  else if(score>=7){verdict="Strong candidate";why="Well balanced. Sharpen the weakest factor and it can lead a sprint."}
+  else if(score>=5.5){verdict="Workable, needs a hook";why="Solid bones, but one factor is holding it back. Fix that before producing."}
+  else if(score>=4){verdict="Risky";why="Likely to underperform. Reframe the angle or park it for later."}
+  else{verdict="Skip for now";why="Low pull on every factor. Spend the production time elsewhere."}
+  $("topic-verdict").textContent=verdict;
+  $("topic-why").textContent=why;
+  var tips=[];
+  if(c<=6)tips.push("Raise curiosity: phrase it as a question with a surprising answer — \"Why does X do Y?\" beats \"The history of X.\"");
+  if(v<=6)tips.push("Raise visual potential: find the map, diagram or scale comparison that shows the idea in one frame.");
+  if(e<=6)tips.push("Raise evergreen value: tie it to something people will still search for in two years, not this week's news.");
+  if(c>=8&&v>=8)tips.push("Curiosity and visuals are both strong — plan the first-20-seconds reveal now, while the idea is fresh.");
+  if(!tips.length)tips.push("No weak factor. Next step: draft two title + thumbnail pairs and check them below.");
+  $("topic-tips").innerHTML=tips.map(function(t){return "<li>"+t+"</li>"}).join("");
+  return score;
+}
+["s-curiosity","s-visual","s-evergreen"].forEach(function(id){$(id).addEventListener("input",topicScore)});
+document.querySelectorAll(".chip").forEach(function(ch){
+  ch.addEventListener("click",function(){$("topic-input").value=ch.textContent.trim();$("topic-input").focus()});
+});
+function renderRanked(){
+  var list=$("ranked-list");
+  $("ranked-empty").style.display=ranked.length?"none":"block";
+  list.innerHTML=ranked.map(function(r,i){
+    return "<li><span class='rank'>"+(i+1)+"</span><span class='t'></span><span class='s'>"+r.score.toFixed(1)+"</span>"+
+      "<button type='button' class='rm' data-i='"+i+"' aria-label='Remove topic'>×</button></li>";
+  }).join("");
+  ranked.forEach(function(r,i){list.children[i].querySelector(".t").textContent=r.title});
+  list.querySelectorAll(".rm").forEach(function(b){
+    b.addEventListener("click",function(){ranked.splice(+b.getAttribute("data-i"),1);renderRanked()});
+  });
+}
+$("add-topic").addEventListener("click",function(){
+  var title=$("topic-input").value.trim();
+  if(!title){$("topic-input").focus();$("topic-input").placeholder="Type a topic first — then add it";return}
+  ranked.push({title:title,score:topicScore()});
+  ranked.sort(function(a,b){return b.score-a.score});
+  $("topic-input").value="";
+  renderRanked();
+});
+$("topic-input").addEventListener("keydown",function(e){if(e.key==="Enter")$("add-topic").click()});
+topicScore();
+
+/* ---------- Thumbnail checker ---------- */
+var STOP={the:1,a:1,an:1,of:1,to:1,in:1,on:1,for:1,and:1,or:1,is:1,are:1,why:1,how:1,what:1};
+function words(s){return s.toLowerCase().replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(Boolean)}
+function thumbCheck(){
+  var title=$("thumb-title").value, text=$("thumb-text").value.trim();
+  $("preview-text").textContent=text||"YOUR TEXT";
+  $("preview-text-small").textContent=text||"YOUR TEXT";
+  var tw=words(text), titleWords=words(title).filter(function(w){return !STOP[w]});
+  var dup=tw.filter(function(w){return !STOP[w]&&titleWords.indexOf(w)>-1});
+  var checks=[], score=100;
+  /* Word count */
+  if(tw.length===0){checks.push(["warn","No text — that's allowed","A single strong image with zero words can win, but the subject must be instantly obvious."]);score-=5}
+  else if(tw.length<=5){checks.push(["ok",tw.length+" word"+(tw.length>1?"s":"")+" — in the ideal 0–5 range","Readable at feed size without competing with the subject."])}
+  else if(tw.length<=7){checks.push(["warn",tw.length+" words — slightly long","Cut to 5 or fewer. Every extra word shrinks the type and slows the read."]);score-=18}
+  else{checks.push(["bad",tw.length+" words — too many","At feed size this becomes noise. Keep 0–5 big words and let the title explain."]);score-=35}
+  /* Duplication */
+  if(dup.length===0){checks.push(["ok","No duplicated words with the title","Thumbnail and title complement each other — two hooks instead of one repeated."])}
+  else{checks.push(["bad","Repeats the title: \""+dup.join(", ")+"\"","Swap repeated words for a new angle — a number, a consequence, or the mystery itself."]);score-=15*dup.length}
+  /* Caps / readability */
+  var letters=text.replace(/[^A-Za-z]/g,"");
+  var caps=letters.length?letters.replace(/[^A-Z]/g,"").length/letters.length:0;
+  if(tw.length&&caps>=0.8){checks.push(["ok","ALL-CAPS, high contrast","Heavy caps type reads fastest at small sizes. Keep one accent colour, not five."])}
+  else if(tw.length){checks.push(["warn","Not fully ALL-CAPS","The preview forces caps for readability — type it in caps so your file matches what viewers see."]);score-=8}
+  /* Longest word */
+  var longest=tw.reduce(function(m,w){return Math.max(m,w.length)},0);
+  if(longest>11){checks.push(["warn","A very long word (\""+tw.filter(function(w){return w.length===longest})[0]+"\")","Long words force smaller type. Find a shorter synonym."]);score-=10}
+  else if(tw.length){checks.push(["ok","Word lengths fit big type","Short words let the text fill the frame at feed size."])}
+  /* Title length */
+  if(title.trim().length>60){checks.push(["warn","Title is "+title.trim().length+" characters","Titles over ~60 characters get truncated in feeds. Front-load the hook."]);score-=10}
+  else if(title.trim()){checks.push(["ok","Title length is feed-safe","The full hook survives truncation on mobile."])}
+  score=clamp(Math.round(score),0,100);
+  $("thumb-score").innerHTML=score+"<small>/100</small>";
+  $("thumb-verdict").textContent=score>=85?"Feed-ready":score>=65?"Close — small fixes":score>=45?"Needs work":"Rethink the packaging";
+  $("thumb-why").textContent=score>=85?"Clear words, no repetition, readable small. Test it against one variant.":"Fix the flagged items below, then re-check at feed size.";
+  var icons={ok:"✓",warn:"!",bad:"✕"};
+  $("thumb-checks").innerHTML=checks.map(function(c){
+    return "<li><span class='ic "+c[0]+"'>"+icons[c[0]]+"</span><span><strong>"+c[1]+"</strong><small>"+c[2]+"</small></span></li>";
+  }).join("");
+}
+$("thumb-title").addEventListener("input",thumbCheck);
+$("thumb-text").addEventListener("input",thumbCheck);
+thumbCheck();
+
+/* ---------- Channel growth analyzer ---------- */
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function num(id){var v=parseFloat($(id).value);return isNaN(v)||v<0?0:v}
+function channelName(raw){
+  raw=(raw||"").trim(); if(!raw)return "Your channel";
+  var m=raw.match(/@([A-Za-z0-9._-]+)/); if(m)return "@"+m[1];
+  m=raw.match(/channel\/([A-Za-z0-9_-]+)/); if(m)return "Channel "+m[1].slice(0,12)+"…";
+  return raw.replace(/^https?:\/\//,"").replace(/\/$/,"");
+}
+var lastReport="";
+function cmpBlock(label,you,rival,youName,rivalName){
+  var max=Math.max(you,rival,1);
+  return "<div class='cmp'><div class='cmp-top'><strong>"+label+"</strong><span>"+
+    (rival>you?fmt(rival-you)+" behind":you>rival?fmt(you-rival)+" ahead":"level")+"</span></div>"+
+    "<div class='cmp-bar'><span class='who'>"+esc(youName)+"</span><span class='cmp-track'><i style='width:"+(you/max*100)+"%'></i></span><span class='num'>"+fmt(you)+"</span></div>"+
+    "<div class='cmp-bar'><span class='who'>"+esc(rivalName)+"</span><span class='cmp-track'><i class='rival' style='width:"+(rival/max*100)+"%'></i></span><span class='num'>"+fmt(rival)+"</span></div></div>";
+}
+$("an-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var link=$("an-link").value.trim(), subs=num("an-subs"), views=num("an-views"),
+      videos=Math.max(1,num("an-videos")), median=num("an-median"),
+      bestTitle=$("an-best-title").value.trim(), bestViews=num("an-best-views"),
+      cadence=Math.max(0.25,num("an-cadence")||1);
+  var err=$("an-error");
+  if(!link){err.textContent="Paste your channel link or @handle first.";$("an-link").focus();return}
+  if(views<=0){err.textContent="Add your total channel views — they're on your channel's About section.";$("an-views").focus();return}
+  err.textContent="";
+  var name=channelName(link);
+  var avg=views/videos, base=Math.max(median||avg,1);
+  var subsPer1k=views?subs/views*1000:0;
+  var bestShare=views?bestViews/views*100:0;
+  var milestone=Math.ceil((views+1)/100000)*100000, gap=milestone-views;
+  var atMedian=Math.ceil(gap/base), at2x=Math.ceil(gap/(base*2)), at3x=Math.ceil(gap/(base*3));
+  var weeks3x=Math.ceil(at3x/cadence), weeksMedian=Math.ceil(atMedian/cadence);
+  var medianFor90=Math.ceil(gap/(cadence*13));
+
+  var findings=[];
+  if(bestShare>=25)findings.push("Hit-driven channel: your best video"+(bestTitle?" (“"+bestTitle+"”)":"")+" is "+bestShare.toFixed(1)+"% of all views. Make sequels and same-topic follow-ups — proven demand beats guessing.");
+  else if(bestViews>0)findings.push("Healthy catalogue: no single video dominates (best is "+bestShare.toFixed(1)+"% of views). Growth will come from raising the median, not chasing one viral hit.");
+  if(avg>base*2)findings.push("Your average ("+fmt(avg)+") is far above your median ("+fmt(base)+") — a few hits carry the channel. Study what those hits share: topic, title pattern, thumbnail.");
+  if(median>subs*5&&subs>0)findings.push("Discovery is working: a typical video reaches "+fmt(median)+" viewers with only "+fmt(subs)+" subscribers. Most viewers are strangers — your packaging travels.");
+  else if(subs>0&&median<subs)findings.push("A typical video ("+fmt(median)+" views) reaches fewer people than you have subscribers ("+fmt(subs)+"). Titles/thumbnails may not be pulling clicks — test new packaging on your next 5 uploads.");
+  if(subsPer1k<5)findings.push("Subscriber conversion is "+subsPer1k.toFixed(1)+" per 1,000 views. Give viewers a specific reason to subscribe: a series, a weekly promise, a next episode.");
+  else findings.push("Subscriber conversion is "+subsPer1k.toFixed(1)+" per 1,000 views — viewers who find you, stay. The lever now is more discovery, not more persuasion.");
+  findings.push("Your baseline to beat is "+fmt(base)+" views per video. Every topic should be scored before production (use the Topic Scorer below) — quality of topic moves the median more than upload volume.");
+
+  var cpName=channelName($("cp-link").value), cpSubs=num("cp-subs"), cpViews=num("cp-views"),
+      cpVideos=num("cp-videos"), cpMedian=num("cp-median");
+  var hasCp=cpSubs>0||cpViews>0||cpMedian>0;
+  var cmpHtml="";
+  if(hasCp){
+    cmpHtml="<p class='an-h'>You vs "+esc(cpName)+"</p>"+
+      cmpBlock("Subscribers",subs,cpSubs,name,cpName)+
+      cmpBlock("Total views",views,cpViews,name,cpName)+
+      cmpBlock("Median views / video",median,cpMedian,name,cpName);
+    if(cpMedian>median&&median>0)cmpHtml+="<p class='muted'>Their typical video gets <strong style='color:var(--ink)'>"+(cpMedian/median).toFixed(1)+"×</strong> your typical video. Close that per-video gap first — subscriber totals follow.</p>";
+    else if(median>cpMedian&&cpMedian>0)cmpHtml+="<p class='muted'>Your typical video already outperforms theirs. Keep the cadence and the gap compounds.</p>";
+  }else{
+    cmpHtml="<p class='an-h'>Competitor comparison</p><p class='muted'>Add a competitor's public numbers on the left and re-run — you'll see exactly where you stand on subscribers, total views and per-video performance.</p>";
+  }
+
+  var topics=$("an-niche").value.split(",").map(function(t){return t.trim()}).filter(Boolean);
+  if(!topics.length)topics=["your topic"];
+  function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+  var templates=[
+    ["Why {t} works differently than you think","Curiosity gap + a clear payoff. Film the long version, cut the single best reveal into a Short."],
+    ["The hidden system behind {t}","Show the parts nobody sees — maps, diagrams, scale. Visual topics hold retention."],
+    ["{T}: the mistake almost everyone makes","Mistake framing earns clicks from beginners and experts alike. End with the fix."],
+    ["What happens when {t} fails?","Failure and consequence is your strongest hook. Open on the worst case, then explain why."],
+    ["How {t} actually works — in one diagram","One visual, built up step by step. Highly shareable, evergreen search value."],
+    ["{T} explained at 3 scales: tiny, human, giant","Scale reveals are made for Shorts discovery and long-form watch time together."]
+  ];
+  var ideas=templates.map(function(tp,i){
+    var t=topics[i%topics.length];
+    return {title:tp[0].replace("{t}",t).replace("{T}",cap(t)),why:tp[1],score:(9.2-i*0.35).toFixed(1)};
+  });
+
+  var longPerWeek=cadence>=2?Math.max(1,Math.round(cadence/2)):cadence;
+  var shortsPerWeek=Math.max(0,cadence-longPerWeek);
+
+  $("an-result").innerHTML=
+    "<h3>"+esc(name)+"</h3><p class='muted'>"+fmt(subs)+" subscribers · "+fmt(views)+" total views · "+fmt(videos)+" videos"+(bestTitle?" · Best: “"+esc(bestTitle)+"” ("+fmt(bestViews)+" views)":"")+"</p>"+
+    "<div class='an-cards'>"+
+      "<div class='an-card'><div class='v'>"+fmt(avg)+"</div><div class='l'>Avg views / video</div></div>"+
+      "<div class='an-card'><div class='v'>"+fmt(base)+"</div><div class='l'>Median baseline</div></div>"+
+      "<div class='an-card'><div class='v'>"+subsPer1k.toFixed(1)+"</div><div class='l'>Subs per 1k views</div></div>"+
+    "</div>"+
+    "<p class='an-h'>Audit — what's working, what isn't</p><ul class='an-list'>"+
+      findings.map(function(f){return "<li>"+esc(f)+"</li>"}).join("")+"</ul>"+
+    cmpHtml+
+    "<p class='an-h'>Your next 100,000 views — road to "+fmt(milestone)+"</p>"+
+    "<div class='plan'>"+
+      "<div><div class='v'>"+fmt(gap)+"</div><p>views to go to reach "+fmt(milestone)+" total</p></div>"+
+      "<div><div class='v'>"+fmt(at3x)+" videos</div><p>if you triple your median to "+fmt(base*3)+" views/video ("+fmt(atMedian)+" at today's median, "+fmt(at2x)+" at double)</p></div>"+
+      "<div><div class='v'>~"+fmt(weeks3x)+" weeks</div><p>at "+cadence+" video(s)/week with a tripled median (~"+fmt(weeksMedian)+" weeks at today's median)</p></div>"+
+    "</div>"+
+    "<ul class='an-list' style='margin-top:14px'>"+
+      "<li>Publish <strong>"+longPerWeek+" long-form + "+shortsPerWeek+" Short(s) per week</strong>: Shorts for discovery, long-form for watch hours and subscribers.</li>"+
+      "<li>To hit the goal in ~90 days you need a median of about <strong>"+fmt(medianFor90)+" views/video</strong> — that comes from topic + packaging quality, not more uploads.</li>"+
+      "<li>Double down on your proven winner"+(bestTitle?" (“"+esc(bestTitle)+"”)":"")+" with a sequel series before trying unproven topics.</li>"+
+    "</ul>"+
+    "<p class='an-h'>Content to make next — scored</p><div class='ideas'>"+
+      ideas.map(function(d){return "<div class='idea'><span class='score'>"+d.score+"</span><div><h4>"+esc(d.title)+"</h4><p>"+esc(d.why)+"</p></div></div>"}).join("")+
+    "</div>"+
+    "<div class='an-actions'><button class='btn primary' type='button' id='an-copy'>Copy report</button>"+
+    "<button class='btn' type='button' id='an-download'>Download report (.txt)</button></div>"+
+    "<p class='hint' id='an-copy-note'>Estimates from the numbers you entered. Genuine audience growth only — no fake views, ever.</p>";
+
+  lastReport="CHANNEL GROWTH REPORT — "+name+"\n"+
+    fmt(subs)+" subscribers · "+fmt(views)+" total views · "+fmt(videos)+" videos\n"+
+    "Avg views/video: "+fmt(avg)+" · Median baseline: "+fmt(base)+" · Subs per 1k views: "+subsPer1k.toFixed(1)+"\n\n"+
+    "AUDIT\n"+findings.map(function(f){return "- "+f}).join("\n")+"\n\n"+
+    (hasCp?"COMPETITOR: "+cpName+" — "+fmt(cpSubs)+" subs, "+fmt(cpViews)+" views, "+fmt(cpMedian)+" median views/video\n\n":"")+
+    "NEXT 100,000 VIEWS — road to "+fmt(milestone)+"\n"+
+    "- Gap: "+fmt(gap)+" views\n"+
+    "- Videos needed: "+fmt(atMedian)+" at current median, "+fmt(at2x)+" at 2x, "+fmt(at3x)+" at 3x\n"+
+    "- At "+cadence+" video(s)/week with tripled median: ~"+fmt(weeks3x)+" weeks\n"+
+    "- Format: "+longPerWeek+" long-form + "+shortsPerWeek+" Short(s) per week\n\n"+
+    "CONTENT TO MAKE NEXT\n"+ideas.map(function(d,i){return (i+1)+". ["+d.score+"] "+d.title+" — "+d.why}).join("\n")+
+    "\n\nEstimates from entered numbers. Genuine views only.";
+
+  $("an-copy").addEventListener("click",function(){
+    var note=$("an-copy-note");
+    function done(){note.textContent="Report copied — paste it anywhere."}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastReport).then(done,function(){note.textContent="Copy was blocked by the browser — use Download instead."});
+    }else{note.textContent="Copy isn't available here — use Download instead."}
+  });
+  $("an-download").addEventListener("click",function(){
+    var blob=new Blob([lastReport],{type:"text/plain"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="channel-growth-report.txt";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  });
+  $("an-result").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+})();
+</script>
+</body>
+</html>
