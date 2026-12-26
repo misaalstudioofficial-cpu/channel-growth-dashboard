@@ -227,6 +227,14 @@ footer{border-top:1px solid var(--line);padding-top:26px;color:var(--muted);font
 .idea h4{margin:0 0 4px;font-size:15.5px}.idea p{margin:0;color:var(--muted);font-size:13.5px}
 .an-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .an-error{color:var(--red);font-size:14px;font-weight:700;min-height:20px;margin:10px 0 0}
+.an-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.an-toolbar .btn{flex:1 1 210px}
+.an-note{border:1px solid rgba(245,166,35,.45);background:rgba(245,166,35,.08);border-radius:14px;padding:14px 16px;color:#f3e2bd;font-size:14px;margin-bottom:22px}
+.an-note strong{color:var(--amber2)}
+.an-status{color:var(--muted);font-size:14px;font-weight:700;min-height:20px;margin:10px 0 0}
+.an-status.ready{color:var(--teal)}
+#an-submit:disabled{cursor:not-allowed;opacity:.45}
+input::placeholder{color:var(--muted2)}
 @media(max-width:860px){.an-grid{grid-template-columns:1fr}.an-steps{grid-template-columns:1fr}}
 @media(max-width:520px){.an-fields,.an-cards,.plan{grid-template-columns:1fr}.cmp-bar{grid-template-columns:58px 1fr 64px}}
 @media(max-width:1020px){
@@ -349,47 +357,60 @@ footer{border-top:1px solid var(--line);padding-top:26px;color:var(--muted);font
       <section class="tool" id="analyzer">
         <div class="sec-head">
           <div><h2>Channel Growth Analyzer</h2>
-          <p>Paste your channel link and the numbers shown on your channel page. You get an audit of your current videos, a competitor comparison, a concrete next-100,000-views plan, and scored content suggestions.</p></div>
+          <p>Enter your channel link + 5 public numbers from your channel page. You get an audit of your current videos, a competitor comparison, a concrete next-100,000-views plan, and scored content suggestions — calculated only from the numbers you enter.</p></div>
           <span class="badge">Free · No login</span>
         </div>
 
         <div class="an-steps">
-          <div class="an-step"><b>Step 1</b><h3>Paste your channel link</h3><p>Your @handle or full youtube.com channel URL.</p></div>
-          <div class="an-step"><b>Step 2</b><h3>Add your public numbers</h3><p>Subscribers, total views and video count are on your channel's About section — 30 seconds to copy.</p></div>
-          <div class="an-step"><b>Step 3</b><h3>Get the plan</h3><p>Audit, competitor gap, videos needed, weekly cadence and your next topics — ready to copy or download.</p></div>
+          <div class="an-step"><b>Step 1</b><h3>Enter your channel link</h3><p>Your @handle or full youtube.com channel URL. This labels your report.</p></div>
+          <div class="an-step"><b>Step 2</b><h3>Add 5 public numbers</h3><p>Subscribers, total views, videos, median views and best-video views. The hint under each field shows exactly where to find it.</p></div>
+          <div class="an-step"><b>Step 3</b><h3>Press Analyze</h3><p>Audit, competitor gap, videos needed, weekly cadence and your next topics — ready to copy or download.</p></div>
         </div>
+        <div class="an-note"><strong>How this works:</strong> a link alone can't pull live YouTube data on this page — that needs a server holding an API key, and no key is stored here. So you copy 5 public numbers from your channel page (about 30 seconds), and everything calculates instantly in your browser.</div>
 
         <div class="an-grid">
           <form id="an-form" novalidate>
+            <div class="an-toolbar">
+              <button class="btn" type="button" id="an-load-example">Load example (@misaalstudiourdu)</button>
+              <button class="btn" type="button" id="an-clear">Clear / analyze another channel</button>
+            </div>
+            <p class="hint" style="margin:0 0 18px">The form starts empty on purpose. Load the example only if you want to see a sample report first — your own report uses only numbers you type here.</p>
             <p class="an-sub">Your channel</p>
             <div class="an-fields">
               <div class="full"><label class="field" for="an-link">Channel link or @handle</label>
-                <input type="text" id="an-link" value="@misaalstudiourdu" placeholder="youtube.com/@yourchannel" autocomplete="off">
-                <div class="hint">Example channel pre-filled so you can see a real report — replace it with yours.</div></div>
+                <input type="text" id="an-link" placeholder="@yourchannel or youtube.com/@yourchannel" autocomplete="off">
+                <div class="hint">This labels your report. Changing it clears the previous channel's report and numbers, so old numbers can't be reused by mistake.</div></div>
               <div class="full"><label class="field" for="an-niche">What is your channel about?</label>
-                <input type="text" id="an-niche" value="engineering, mega projects, everyday science" placeholder="e.g. cooking, football tactics, phone reviews" maxlength="120">
+                <input type="text" id="an-niche" placeholder="e.g. cooking, football tactics, phone reviews" maxlength="120">
                 <div class="hint">Used to generate your content suggestions. Separate topics with commas.</div></div>
-              <div><label class="field" for="an-subs">Subscribers</label>
-                <input type="number" id="an-subs" min="0" value="23" inputmode="numeric"></div>
-              <div><label class="field" for="an-views">Total channel views</label>
-                <input type="number" id="an-views" min="0" value="9700" inputmode="numeric"></div>
-              <div><label class="field" for="an-videos">Videos published</label>
-                <input type="number" id="an-videos" min="1" value="15" inputmode="numeric"></div>
-              <div><label class="field" for="an-median">Median views per video</label>
-                <input type="number" id="an-median" min="0" value="238" inputmode="numeric">
-                <div class="hint">Your typical video — not the best, not the worst.</div></div>
+              <div><label class="field" for="an-subs">1. Subscribers</label>
+                <input type="number" id="an-subs" min="0" placeholder="e.g. 1250" inputmode="numeric">
+                <div class="hint">On your channel page, under your channel name.</div></div>
+              <div><label class="field" for="an-views">2. Total channel views</label>
+                <input type="number" id="an-views" min="0" placeholder="e.g. 48000" inputmode="numeric">
+                <div class="hint">Channel page → “…more” / About section lists total views.</div></div>
+              <div><label class="field" for="an-videos">3. Videos published</label>
+                <input type="number" id="an-videos" min="1" placeholder="e.g. 36" inputmode="numeric">
+                <div class="hint">Same About section, next to subscribers and views.</div></div>
+              <div><label class="field" for="an-median">4. Median views per video</label>
+                <input type="number" id="an-median" min="0" placeholder="e.g. 850" inputmode="numeric">
+                <div class="hint">Videos tab: check view counts of your last 10–15 videos and pick the middle value — your typical video, not the best or worst.</div></div>
               <div class="full"><label class="field" for="an-best-title">Your best video title</label>
-                <input type="text" id="an-best-title" value="Panama Canal" maxlength="120"></div>
-              <div><label class="field" for="an-best-views">Best video views</label>
-                <input type="number" id="an-best-views" min="0" value="2624" inputmode="numeric"></div>
+                <input type="text" id="an-best-title" placeholder="Title of your most-viewed video" maxlength="120">
+                <div class="hint">Videos tab → Sort by: Popular → the first video.</div></div>
+              <div><label class="field" for="an-best-views">5. Best video views</label>
+                <input type="number" id="an-best-views" min="0" placeholder="e.g. 12400" inputmode="numeric">
+                <div class="hint">The view count shown under that most popular video.</div></div>
               <div><label class="field" for="an-cadence">Videos you can publish / week</label>
-                <input type="number" id="an-cadence" min="0.25" step="0.25" value="2" inputmode="decimal"></div>
+                <input type="number" id="an-cadence" min="0.25" step="0.25" placeholder="2" inputmode="decimal">
+                <div class="hint">Optional — leave blank for 2/week. This is your capacity, not a channel stat.</div></div>
             </div>
 
             <p class="an-sub">Competitor channel <span style="color:var(--muted);text-transform:none;letter-spacing:0">(optional — a channel you want to catch)</span></p>
             <div class="an-fields">
               <div class="full"><label class="field" for="cp-link">Competitor link or @handle</label>
-                <input type="text" id="cp-link" placeholder="youtube.com/@competitor" autocomplete="off"></div>
+                <input type="text" id="cp-link" placeholder="youtube.com/@competitor" autocomplete="off">
+                <div class="hint">Their numbers are in the same About section on their channel page. Leave blank to skip the comparison.</div></div>
               <div><label class="field" for="cp-subs">Their subscribers</label>
                 <input type="number" id="cp-subs" min="0" placeholder="0" inputmode="numeric"></div>
               <div><label class="field" for="cp-views">Their total views</label>
@@ -400,14 +421,14 @@ footer{border-top:1px solid var(--line);padding-top:26px;color:var(--muted);font
                 <input type="number" id="cp-median" min="0" placeholder="0" inputmode="numeric"></div>
             </div>
 
-            <button class="btn primary" type="submit" style="width:100%;margin-top:22px;min-height:50px;font-size:16px">Analyze my channel →</button>
-            <p class="an-error" id="an-error" role="alert"></p>
+            <button class="btn primary" type="submit" id="an-submit" disabled style="width:100%;margin-top:22px;min-height:50px;font-size:16px">Analyze my channel →</button>
+            <p class="an-status" id="an-status" aria-live="polite"></p>
             <p class="hint">Analysis runs instantly in your browser. Nothing you type is uploaded or stored. Plans are estimates from the numbers you enter — genuine views only, never guaranteed.</p>
           </form>
 
           <div class="an-result" id="an-result" aria-live="polite">
-            <h3>Your report will appear here</h3>
-            <p class="muted">The example channel is already filled in — press <strong style="color:var(--ink)">Analyze my channel</strong> to see a full audit, competitor comparison, next-100k plan and content ideas. Then swap in your own link and numbers.</p>
+            <h3>No channel analyzed yet</h3>
+            <p class="muted">Enter your channel link + the 5 public numbers on the left, then press <strong style="color:var(--ink)">Analyze my channel</strong>. Nothing is pre-filled — if you want to see a sample first, use <strong style="color:var(--ink)">Load example</strong>.</p>
           </div>
         </div>
       </section>
@@ -905,16 +926,102 @@ function cmpBlock(label,you,rival,youName,rivalName){
     "<div class='cmp-bar'><span class='who'>"+esc(youName)+"</span><span class='cmp-track'><i style='width:"+(you/max*100)+"%'></i></span><span class='num'>"+fmt(you)+"</span></div>"+
     "<div class='cmp-bar'><span class='who'>"+esc(rivalName)+"</span><span class='cmp-track'><i class='rival' style='width:"+(rival/max*100)+"%'></i></span><span class='num'>"+fmt(rival)+"</span></div></div>";
 }
+
+var anHasReport=false, anExampleLoaded=false, anNumbersFor="";
+var AN_REQUIRED=[
+  ["an-link","channel link"],["an-subs","subscribers"],["an-views","total views"],
+  ["an-videos","videos published"],["an-median","median views per video"],["an-best-views","best video views"]
+];
+function anMissing(){
+  var missing=[];
+  AN_REQUIRED.forEach(function(pair){
+    var id=pair[0], label=pair[1], raw=$(id).value.trim();
+    if(!raw){missing.push({id:id,label:label});return}
+    if(id==="an-link")return;
+    var v=parseFloat(raw);
+    if(isNaN(v)||v<0)missing.push({id:id,label:label+" (enter a number)"});
+    else if(id==="an-views"&&v<=0)missing.push({id:id,label:"total views (must be above 0)"});
+    else if(id==="an-videos"&&v<1)missing.push({id:id,label:"videos published (at least 1)"});
+  });
+  var views=parseFloat($("an-views").value), best=parseFloat($("an-best-views").value);
+  if(!isNaN(views)&&!isNaN(best)&&best>views)
+    missing.push({id:"an-best-views",label:"best video views (can't be more than total views)"});
+  return missing;
+}
+function anValidate(){
+  var missing=anMissing(), btn=$("an-submit"), st=$("an-status");
+  btn.disabled=missing.length>0;
+  if(missing.length){
+    st.className="an-status";
+    st.textContent="To analyze, still need: "+missing.map(function(m){return m.label}).join(", ")+".";
+  }else{
+    st.className="an-status ready";
+    st.textContent="Ready — the report will be for "+channelName($("an-link").value)+" using only the numbers you entered.";
+  }
+  return missing;
+}
+function anClearReport(title,body){
+  lastReport=""; anHasReport=false;
+  $("an-result").innerHTML="<h3>"+esc(title)+"</h3><p class='muted'>"+esc(body)+"</p>";
+}
+function anClearChannelFields(){
+  ["an-niche","an-subs","an-views","an-videos","an-median","an-best-title","an-best-views"]
+    .forEach(function(id){$(id).value=""});
+}
+function anClearAll(focusLink){
+  ["an-link","an-cadence","cp-link","cp-subs","cp-views","cp-videos","cp-median"]
+    .forEach(function(id){$(id).value=""});
+  anClearChannelFields();
+  anExampleLoaded=false; anNumbersFor="";
+  anClearReport("No channel analyzed yet",
+    "Enter a channel link + the 5 public numbers, then press Analyze my channel. Or use Load example to see a sample report first.");
+  anValidate();
+  if(focusLink)$("an-link").focus();
+}
+$("an-load-example").addEventListener("click",function(){
+  $("an-link").value="@misaalstudiourdu";
+  $("an-niche").value="engineering, mega projects, everyday science";
+  $("an-subs").value="23";
+  $("an-views").value="9700";
+  $("an-videos").value="15";
+  $("an-median").value="238";
+  $("an-best-title").value="Panama Canal";
+  $("an-best-views").value="2624";
+  $("an-cadence").value="2";
+  ["cp-link","cp-subs","cp-views","cp-videos","cp-median"].forEach(function(id){$(id).value=""});
+  anExampleLoaded=true; anNumbersFor="@misaalstudiourdu";
+  anClearReport("Example loaded — @misaalstudiourdu",
+    "These are example numbers, filled in only because you pressed Load example. Press Analyze my channel to see the sample report, or Clear / analyze another channel to enter your own.");
+  anValidate();
+  $("an-submit").focus();
+});
+$("an-clear").addEventListener("click",function(){anClearAll(true)});
+$("an-link").addEventListener("input",function(){
+  var v=this.value.trim();
+  if(anNumbersFor&&v!==anNumbersFor){
+    anClearChannelFields();
+    anExampleLoaded=false; anNumbersFor="";
+    anClearReport("Channel changed — old numbers cleared",
+      "The previous channel's report and numbers were removed so they can't be reused by mistake. Enter the 5 public numbers for "+(v?channelName(v):"the new channel")+", then press Analyze my channel.");
+  }else if(anHasReport){
+    anClearReport("Channel changed — previous report cleared",
+      "Enter or check the 5 public numbers for this channel, then press Analyze my channel.");
+  }
+  anValidate();
+});
+["an-niche","an-subs","an-views","an-videos","an-median","an-best-title","an-best-views","an-cadence",
+ "cp-link","cp-subs","cp-views","cp-videos","cp-median"].forEach(function(id){
+  $(id).addEventListener("input",anValidate);
+});
+anValidate();
 $("an-form").addEventListener("submit",function(e){
   e.preventDefault();
   var link=$("an-link").value.trim(), subs=num("an-subs"), views=num("an-views"),
       videos=Math.max(1,num("an-videos")), median=num("an-median"),
       bestTitle=$("an-best-title").value.trim(), bestViews=num("an-best-views"),
       cadence=Math.max(0.25,num("an-cadence")||1);
-  var err=$("an-error");
-  if(!link){err.textContent="Paste your channel link or @handle first.";$("an-link").focus();return}
-  if(views<=0){err.textContent="Add your total channel views — they're on your channel's About section.";$("an-views").focus();return}
-  err.textContent="";
+  var missing=anValidate();
+  if(missing.length){$(missing[0].id).focus();return}
   var name=channelName(link);
   var avg=views/videos, base=Math.max(median||avg,1);
   var subsPer1k=views?subs/views*1000:0;
@@ -969,7 +1076,7 @@ $("an-form").addEventListener("submit",function(e){
   var shortsPerWeek=Math.max(0,cadence-longPerWeek);
 
   $("an-result").innerHTML=
-    "<h3>"+esc(name)+"</h3><p class='muted'>"+fmt(subs)+" subscribers · "+fmt(views)+" total views · "+fmt(videos)+" videos"+(bestTitle?" · Best: “"+esc(bestTitle)+"” ("+fmt(bestViews)+" views)":"")+"</p>"+
+    "<h3>Report for "+esc(name)+"</h3><p class='muted'>Calculated only from the numbers you entered for this channel.</p><p class='muted'>"+fmt(subs)+" subscribers · "+fmt(views)+" total views · "+fmt(videos)+" videos"+(bestTitle?" · Best: “"+esc(bestTitle)+"” ("+fmt(bestViews)+" views)":"")+"</p>"+
     "<div class='an-cards'>"+
       "<div class='an-card'><div class='v'>"+fmt(avg)+"</div><div class='l'>Avg views / video</div></div>"+
       "<div class='an-card'><div class='v'>"+fmt(base)+"</div><div class='l'>Median baseline</div></div>"+
@@ -993,7 +1100,8 @@ $("an-form").addEventListener("submit",function(e){
       ideas.map(function(d){return "<div class='idea'><span class='score'>"+d.score+"</span><div><h4>"+esc(d.title)+"</h4><p>"+esc(d.why)+"</p></div></div>"}).join("")+
     "</div>"+
     "<div class='an-actions'><button class='btn primary' type='button' id='an-copy'>Copy report</button>"+
-    "<button class='btn' type='button' id='an-download'>Download report (.txt)</button></div>"+
+    "<button class='btn' type='button' id='an-download'>Download report (.txt)</button>"+
+    "<button class='btn' type='button' id='an-again'>Clear / analyze another channel</button></div>"+
     "<p class='hint' id='an-copy-note'>Estimates from the numbers you entered. Genuine audience growth only — no fake views, ever.</p>";
 
   lastReport="CHANNEL GROWTH REPORT — "+name+"\n"+
@@ -1024,6 +1132,11 @@ $("an-form").addEventListener("submit",function(e){
     document.body.appendChild(a);a.click();a.remove();
     setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
   });
+  anHasReport=true; anNumbersFor=link;
+  if(link!=="@misaalstudiourdu")anExampleLoaded=false;
+  $("an-again").addEventListener("click",function(){anClearAll(true)});
+  var st=$("an-status"); st.className="an-status ready";
+  st.textContent="Report ready for "+name+" — change the channel link and the old report and numbers clear automatically.";
   $("an-result").scrollIntoView({behavior:"smooth",block:"nearest"});
 });
 })();
