@@ -298,6 +298,19 @@ input::placeholder{color:var(--muted2)}
 .stage.done .dot{border-color:var(--teal);background:var(--teal)}
 .stage.done .stage-state{color:var(--teal)}
 @media(max-width:700px){.sprint-controls{grid-template-columns:1fr}}
+.connected{display:flex;gap:9px;align-items:center;flex-wrap:wrap;background:rgba(45,212,191,.09);border:1px solid rgba(45,212,191,.45);color:#c9f5ec;border-radius:12px;padding:11px 14px;font-size:14px;font-weight:650;margin-bottom:20px}
+[hidden]{display:none!important}
+.connected[hidden]{display:none}
+.connected .dotlive{width:9px;height:9px;border-radius:50%;background:var(--teal);flex:none}
+.connected a{color:var(--amber);font-weight:750}
+.thumb img.thumb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.thumb.has-img img.thumb-img{display:block}
+.thumb.has-img svg{display:none}
+.thumb.has-img .thumb-text{display:none}
+.thumb.has-img.show-overlay .thumb-text{display:block;background:rgba(0,0,0,.55);border-radius:10px;padding:8px 12px}
+.ranked .meta{display:block;color:var(--muted);font-size:12.5px;font-weight:600;margin-top:2px}
+.top-thumb{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none}
+@media(max-width:520px){.top-thumb{width:72px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -478,20 +491,21 @@ input::placeholder{color:var(--muted2)}
       <section class="tool" id="calculator">
         <div class="sec-head">
           <div><h2>YouTube Monetization Calculator</h2>
-          <p>Enter your channel's numbers to see exactly how far you are from full YouTube Partner Program eligibility — today, and under the higher bar from 1 February 2027.</p></div>
+          <p>Analyze your channel above and your subscriber count fills in automatically. Watch hours and Shorts views are private, so add those two from your Earn tab. Then see exactly how far you are from full YouTube Partner Program eligibility — today, and under the higher bar from 1 February 2027.</p></div>
           <span class="badge tealb">Estimates labelled</span>
         </div>
+        <div class="connected" id="connected-calc" hidden></div>
         <div class="calc-grid">
           <div class="inputs">
             <div><label class="field" for="in-subs">Subscribers</label>
-              <input type="number" id="in-subs" min="0" value="250" inputmode="numeric"></div>
+              <input type="number" id="in-subs" min="0" value="" placeholder="Auto-filled after analysis" inputmode="numeric"><div class="hint" id="subs-hint">Auto-filled from your channel when you analyze it above — or type it yourself.</div></div>
             <div><label class="field" for="in-hours">Qualified watch hours (last 365 days)</label>
-              <input type="number" id="in-hours" min="0" value="900" inputmode="numeric">
-              <div class="hint">Public long-form watch hours that count toward YPP.</div></div>
+              <input type="number" id="in-hours" min="0" value="" placeholder="From your Earn tab" inputmode="numeric">
+              <div class="hint">Private metric — copy it from YouTube Studio → Earn tab. We never invent it.</div></div>
             <div><label class="field" for="in-shorts">Qualified Shorts views (last 90 days)</label>
-              <input type="number" id="in-shorts" min="0" value="120000" inputmode="numeric"></div>
+              <input type="number" id="in-shorts" min="0" value="" placeholder="From your Earn tab" inputmode="numeric"><div class="hint">Private metric — copy it from YouTube Studio → Earn tab.</div></div>
             <div><label class="field" for="in-avd">Your average view duration (minutes)</label>
-              <input type="number" id="in-avd" min="0.1" step="0.1" value="4" inputmode="decimal">
+              <input type="number" id="in-avd" min="0.1" step="0.1" value="" placeholder="e.g. 4" inputmode="decimal">
               <div class="hint">Used to estimate how many more views the watch-hours path needs.</div></div>
           </div>
           <div>
@@ -514,18 +528,16 @@ input::placeholder{color:var(--muted2)}
       <section class="tool" id="topic">
         <div class="sec-head">
           <div><h2>Topic Scorer</h2>
-          <p>Score a video idea before you spend hours making it. Curiosity gets the click, visuals hold attention, evergreen value keeps it earning views for years.</p></div>
+          <p>Analyze your channel above and your top videos plus next-topic suggestions appear here, ranked. Or score a new video idea yourself before you spend hours making it. Curiosity gets the click, visuals hold attention, evergreen value keeps it earning views for years.</p></div>
           <span class="badge tealb">Weighted score / 10</span>
         </div>
+        <div class="connected" id="connected-topic" hidden></div>
         <div class="topic-grid">
           <div>
             <label class="field" for="topic-input">Video topic</label>
-            <input type="text" id="topic-input" placeholder="e.g. Why the ocean floor is covered in cables" maxlength="140">
-            <div class="chips" aria-label="Example topics">
-              <button type="button" class="chip">Why giant ships keep getting stuck</button>
-              <button type="button" class="chip">The hidden city beneath every airport</button>
-              <button type="button" class="chip">How a letter travels 10,000 miles overnight</button>
-            </div>
+            <input type="text" id="topic-input" placeholder="Analyze a channel above, or type a video idea" maxlength="140">
+            <div class="chips" id="topic-chips" aria-label="Suggestions from your channel"></div>
+            <div class="hint" id="topic-chips-hint">Analyze a channel above — suggestions from its top videos will appear here as one-tap topics.</div>
             <div style="margin-top:20px">
               <div class="slider-row">
                 <div class="lab"><label for="s-curiosity">Curiosity</label><output id="o-curiosity">7</output></div>
@@ -553,7 +565,7 @@ input::placeholder{color:var(--muted2)}
           </div>
           <div>
             <label class="field">Your ranked topics</label>
-            <div class="empty" id="ranked-empty">Nothing here yet.<br>Score a topic and add it — build a shortlist, then make the top one first.</div>
+            <div class="empty" id="ranked-empty">Nothing here yet.<br>Analyze a channel above and its top videos + next-topic suggestions land here ranked — or score your own topic and add it.</div>
             <ol class="ranked" id="ranked-list"></ol>
             <p class="hint" style="margin-top:12px">Your list lives only in this page. Refreshing clears it — nothing is uploaded anywhere.</p>
           </div>
@@ -564,17 +576,19 @@ input::placeholder{color:var(--muted2)}
       <section class="tool" id="thumbnail">
         <div class="sec-head">
           <div><h2>Thumbnail Checker</h2>
-          <p>The thumbnail earns the click; the title explains it. They should complement each other, never repeat. Check yours at full size and at feed size.</p></div>
+          <p>Analyze your channel above and your top video's real thumbnail, title and a suggested thumbnail text load here automatically. The thumbnail earns the click; the title explains it — check yours at full size and at feed size.</p></div>
           <span class="badge">Live preview</span>
         </div>
+        <div class="connected" id="connected-thumb" hidden></div>
         <div class="thumb-grid">
           <div>
             <label class="field" for="thumb-title">Video title</label>
-            <input type="text" id="thumb-title" value="Why Giant Ships Keep Getting Stuck" maxlength="100">
+            <input type="text" id="thumb-title" value="" placeholder="Auto-filled from your top video after analysis" maxlength="140">
             <div style="height:14px"></div>
             <label class="field" for="thumb-text">Thumbnail text</label>
-            <input type="text" id="thumb-text" value="WORLD STOPPED" maxlength="40">
-            <div class="hint">Ideal: 0–5 big words. One focal object, one curiosity gap.</div>
+            <input type="text" id="thumb-text" value="" placeholder="Suggested from your title after analysis" maxlength="40">
+            <div class="hint" id="thumb-text-hint">Ideal: 0–5 big words. One focal object, one curiosity gap.</div>
+            <button class="btn" type="button" id="thumb-overlay-toggle" hidden style="margin-top:10px">Preview my text on the thumbnail</button>
             <div class="score-box">
               <div class="score-num" id="thumb-score">—<small>/100</small></div>
               <div><h3 id="thumb-verdict">Checking…</h3><p id="thumb-why"></p></div>
@@ -582,7 +596,7 @@ input::placeholder{color:var(--muted2)}
             <ul class="checks" id="thumb-checks"></ul>
           </div>
           <div>
-            <div class="thumb" aria-label="Large thumbnail preview">
+            <div class="thumb" id="thumb-large" aria-label="Large thumbnail preview"><img class="thumb-img" id="thumb-img-large" alt="Actual thumbnail of your top video">
               <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                 <rect width="640" height="360" fill="#071126"/>
                 <path d="M0 290 Q160 250 320 285 T640 275 V360 H0 Z" fill="#0d2b4d"/>
@@ -597,12 +611,12 @@ input::placeholder{color:var(--muted2)}
                 <circle cx="560" cy="70" r="26" fill="none" stroke="#2dd4bf" stroke-width="5"/>
                 <path d="M545 70 h30 M560 55 v30" stroke="#2dd4bf" stroke-width="5"/>
               </svg>
-              <div class="thumb-text" id="preview-text" style="font-size:clamp(30px,4.6vw,54px)">WORLD STOPPED</div>
+              <div class="thumb-text" id="preview-text" style="font-size:clamp(30px,4.6vw,54px)">YOUR TEXT</div>
               <span class="dur">12:47</span>
             </div>
             <div class="preview-row">
               <figure>
-                <div class="thumb small-preview" aria-label="Small feed-size thumbnail preview">
+                <div class="thumb small-preview" id="thumb-small" aria-label="Small feed-size thumbnail preview"><img class="thumb-img" id="thumb-img-small" alt="Actual thumbnail of your top video at feed size">
                   <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                     <rect width="640" height="360" fill="#071126"/>
                     <path d="M0 290 Q160 250 320 285 T640 275 V360 H0 Z" fill="#0d2b4d"/>
@@ -613,10 +627,10 @@ input::placeholder{color:var(--muted2)}
                       <rect x="548" y="118" width="34" height="50" rx="4" fill="#dbe6f7"/>
                     </g>
                   </svg>
-                  <div class="thumb-text" id="preview-text-small">WORLD STOPPED</div>
+                  <div class="thumb-text" id="preview-text-small">YOUR TEXT</div>
                   <span class="dur">12:47</span>
                 </div>
-                <figcaption>Feed size — can you still read it?</figcaption>
+                <figcaption id="thumb-caption">Feed size — can you still read it?</figcaption>
               </figure>
               <p style="color:var(--muted);font-size:14px;max-width:300px;margin:0">Most impressions happen small, next to competing videos. If the words and the subject don't read at this size, simplify before you publish. Keep the bottom-right corner clear for the duration badge.</p>
             </div>
@@ -631,10 +645,11 @@ input::placeholder{color:var(--muted2)}
           <p>How YAGA runs a week: an orchestrator coordinates seven specialists, and a human approves at the gates before anything reaches the public. Run a sprint yourself below — the gates really block until you approve.</p></div>
           <span class="badge tealb">Human-approved</span>
         </div>
+        <div class="connected" id="connected-sprint" hidden></div>
         <div class="sprint-controls">
           <div><label class="field" for="sprint-topic">This week's video topic</label>
-            <input type="text" id="sprint-topic" placeholder="e.g. Why giant ships keep getting stuck" maxlength="140">
-            <div class="hint">Tip: score topics above — if your ranked list has entries, the top one is used when this is empty.</div></div>
+            <input type="text" id="sprint-topic" placeholder="Auto-filled from your top suggestion after analysis" maxlength="140">
+            <div class="hint" id="sprint-hint">Analyze a channel above and the top suggested topic fills in here — or type your own.</div></div>
           <button class="btn primary" type="button" id="sprint-start">▶ Start sprint</button>
           <button class="btn" type="button" id="sprint-reset">Reset</button>
         </div>
@@ -794,7 +809,7 @@ function calc(){
   var subs=Math.max(0,+$("in-subs").value||0),
       hours=Math.max(0,+$("in-hours").value||0),
       shorts=Math.max(0,+$("in-shorts").value||0),
-      avd=Math.max(0.1,+$("in-avd").value||0.1);
+      avd=+$("in-avd").value||0;
   function tier(hNeed,sNeed){
     return meter("Subscribers",subs,1000,"subs","")+
            meter("Watch hours (365d)",hours,hNeed,"hours","tealbar")+
@@ -807,22 +822,26 @@ function calc(){
   $("cur-state").textContent=curOK?"Eligible ✓":"In progress";
   $("next-state").textContent=nextOK?"Eligible ✓":"In progress";
   var v=$("calc-verdict");
+  if(!$("in-subs").value&&!$("in-hours").value&&!$("in-shorts").value){
+    v.innerHTML="<strong>No numbers yet.</strong> Analyze your channel above and your subscribers fill in automatically — then add watch hours and Shorts views from your Earn tab (private metrics only you can see).";
+    return;
+  }
   if(nextOK){
     v.innerHTML="<strong>You're clear of both bars.</strong> You meet the current full tier and the higher 1 Feb 2027 tier. Keep publishing — eligibility is reviewed on a rolling window.";
     return;
   }
   if(curOK){
-    var hLeft=Math.max(0,8000-hours), viewsEst=Math.ceil(hLeft*60/avd);
-    v.innerHTML="<strong>You meet the current full tier.</strong> For the 1 Feb 2027 bar you still need <strong>"+fmt(Math.max(0,1000-subs))+" subs</strong> and either <strong>"+fmt(hLeft)+" more watch hours</strong> (an estimated ~"+fmt(viewsEst)+" views at "+avd+" min average view duration) or <strong>"+fmt(Math.max(0,20000000-shorts))+" more Shorts views</strong>. Estimates, not guarantees.";
+    var hLeft=Math.max(0,8000-hours), viewsEst=avd>0?Math.ceil(hLeft*60/avd):0;
+    v.innerHTML="<strong>You meet the current full tier.</strong> For the 1 Feb 2027 bar you still need <strong>"+fmt(Math.max(0,1000-subs))+" subs</strong> and either <strong>"+fmt(hLeft)+" more watch hours</strong>"+(avd>0?" (an estimated ~"+fmt(viewsEst)+" views at "+avd+" min average view duration)":"")+" or <strong>"+fmt(Math.max(0,20000000-shorts))+" more Shorts views</strong>. Estimates, not guarantees.";
     return;
   }
   var subsLeft=Math.max(0,1000-subs), hoursLeft=Math.max(0,4000-hours),
-      shortsLeft=Math.max(0,10000000-shorts), estViews=Math.ceil(hoursLeft*60/avd);
+      shortsLeft=Math.max(0,10000000-shorts), estViews=avd>0?Math.ceil(hoursLeft*60/avd):0;
   var hoursPct=hours/4000, shortsPct=shorts/10000000;
   var path=hoursPct>=shortsPct
-    ? "Your closest path is <strong>watch hours</strong>: an estimated ~"+fmt(estViews)+" more views at "+avd+" min average view duration would cover the remaining "+fmt(hoursLeft)+" hours."
+    ? "Your closest path is <strong>watch hours</strong>: "+(avd>0?"an estimated ~"+fmt(estViews)+" more views at "+avd+" min average view duration would cover":"add your average view duration to estimate the views needed to cover")+" the remaining "+fmt(hoursLeft)+" hours."
     : "Your closest path is <strong>Shorts</strong>: "+fmt(shortsLeft)+" more qualified Shorts views in a 90-day window. Pair Shorts discovery with long-form videos so subscribers also build watch hours.";
-  v.innerHTML="<strong>Current tier:</strong> "+fmt(subsLeft)+" subscribers to go, plus "+fmt(hoursLeft)+" watch hours <em>or</em> "+fmt(shortsLeft)+" Shorts views. "+path+" All figures are estimates based on the numbers you entered.";
+  v.innerHTML="<strong>Current tier:</strong> "+fmt(subsLeft)+" subscribers to go, plus "+fmt(hoursLeft)+" watch hours <em>or</em> "+fmt(shortsLeft)+" Shorts views. "+path+(!$("in-hours").value&&!$("in-shorts").value?" <strong>Add watch hours / Shorts views from your Earn tab</strong> for the full picture — those are private and cannot be fetched.":"")+" All figures are estimates based on the numbers entered.";
 }
 ["in-subs","in-hours","in-shorts","in-avd"].forEach(function(id){$(id).addEventListener("input",calc)});
 calc();
@@ -852,17 +871,20 @@ function topicScore(){
   return score;
 }
 ["s-curiosity","s-visual","s-evergreen"].forEach(function(id){$(id).addEventListener("input",topicScore)});
-document.querySelectorAll(".chip").forEach(function(ch){
-  ch.addEventListener("click",function(){$("topic-input").value=ch.textContent.trim();$("topic-input").focus()});
+$("topic-chips").addEventListener("click",function(e){
+  var ch=e.target.closest(".chip"); if(!ch)return;
+  $("topic-input").value=ch.textContent.trim();
+  if(ch.getAttribute("data-c")){$("s-curiosity").value=ch.getAttribute("data-c");$("s-visual").value=ch.getAttribute("data-v");$("s-evergreen").value=ch.getAttribute("data-e");topicScore()}
+  $("topic-input").focus();
 });
 function renderRanked(){
   var list=$("ranked-list");
   $("ranked-empty").style.display=ranked.length?"none":"block";
   list.innerHTML=ranked.map(function(r,i){
-    return "<li><span class='rank'>"+(i+1)+"</span><span class='t'></span><span class='s'>"+r.score.toFixed(1)+"</span>"+
+    return "<li><span class='rank'>"+(i+1)+"</span><span class='t'><span class='tt'></span>"+(r.meta?"<span class='meta'></span>":"")+"</span><span class='s'>"+r.score.toFixed(1)+"</span>"+
       "<button type='button' class='rm' data-i='"+i+"' aria-label='Remove topic'>×</button></li>";
   }).join("");
-  ranked.forEach(function(r,i){list.children[i].querySelector(".t").textContent=r.title});
+  ranked.forEach(function(r,i){list.children[i].querySelector(".tt").textContent=r.title;var m=list.children[i].querySelector(".meta");if(m)m.textContent=r.meta});
   list.querySelectorAll(".rm").forEach(function(b){
     b.addEventListener("click",function(){ranked.splice(+b.getAttribute("data-i"),1);renderRanked()});
   });
@@ -884,6 +906,14 @@ var STOP={the:1,a:1,an:1,of:1,to:1,in:1,on:1,for:1,and:1,or:1,is:1,are:1,why:1,h
 function words(s){return s.toLowerCase().replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(Boolean)}
 function thumbCheck(){
   var title=$("thumb-title").value, text=$("thumb-text").value.trim();
+  if(!title.trim()&&!text){
+    $("preview-text").textContent="YOUR TEXT";$("preview-text-small").textContent="YOUR TEXT";
+    $("thumb-score").innerHTML="—<small>/100</small>";
+    $("thumb-verdict").textContent="Waiting for a video";
+    $("thumb-why").textContent="Analyze your channel above — your top video's real thumbnail and title load here. Or type a title and thumbnail text yourself.";
+    $("thumb-checks").innerHTML="<li><span class='ic warn'>!</span><span><strong>No video loaded yet</strong><small>One channel search above fills this in automatically.</small></span></li>";
+    return;
+  }
   $("preview-text").textContent=text||"YOUR TEXT";
   $("preview-text-small").textContent=text||"YOUR TEXT";
   var tw=words(text), titleWords=words(title).filter(function(w){return !STOP[w]});
@@ -919,6 +949,11 @@ function thumbCheck(){
     return "<li><span class='ic "+c[0]+"'>"+icons[c[0]]+"</span><span><strong>"+c[1]+"</strong><small>"+c[2]+"</small></span></li>";
   }).join("");
 }
+$("thumb-overlay-toggle").addEventListener("click",function(){
+  var on=$("thumb-large").classList.toggle("show-overlay");
+  $("thumb-small").classList.toggle("show-overlay",on);
+  this.textContent=on?"Hide text overlay (see current thumbnail)":"Preview my text on the thumbnail";
+});
 $("thumb-title").addEventListener("input",thumbCheck);
 $("thumb-text").addEventListener("input",thumbCheck);
 thumbCheck();
@@ -1040,6 +1075,116 @@ $("sprint-reset").addEventListener("click",function(){
 });
 renderSprint();
 
+
+/* ---------- Connect all tools to the analyzer result ---------- */
+var connectedChannel="";
+function coreTitle(t){
+  var core=String(t||"").split("|")[0].trim();
+  return core||String(t||"Untitled").trim();
+}
+function suggestThumbText(title){
+  var stop={the:1,a:1,an:1,of:1,to:1,in:1,on:1,for:1,and:1,or:1,is:1,are:1,with:1,your:1};
+  var ws=coreTitle(title).replace(/[^A-Za-z0-9\s]/g," ").split(/\s+/).filter(function(w){return w&&!stop[w.toLowerCase()]});
+  return ws.slice(0,3).join(" ").toUpperCase()||"WATCH THIS";
+}
+function thumbUrl(v){
+  if(!v)return "";
+  var u=v.thumbnail||v.thumbnail_url||v.thumb||"";
+  if(u&&typeof u==="object")u=u.url||"";
+  if(!u&&(v.video_id||v.id||v.youtube_id))u="https://i.ytimg.com/vi/"+(v.video_id||v.id||v.youtube_id)+"/hqdefault.jpg";
+  return /^https:\/\//.test(u)?u:"";
+}
+function setConnectedBanners(name){
+  [["connected-calc","Subscribers auto-filled below. Add watch hours + Shorts views from your Earn tab."],
+   ["connected-topic","Your top videos and next-topic suggestions are ranked below."],
+   ["connected-thumb","Your top video's thumbnail and title are loaded below."],
+   ["connected-sprint","Your top suggested topic is prefilled below — press Start sprint when ready."]
+  ].forEach(function(pair){
+    var el=$(pair[0]); el.hidden=false;
+    el.innerHTML="<span class='dotlive'></span><span><strong>Connected: "+esc(name)+"</strong> — "+pair[1]+" You can still edit everything.</span>";
+  });
+}
+function connectTools(name,subs,tops,ideas){
+  connectedChannel=name;
+  setConnectedBanners(name);
+  /* 1) Monetization calculator */
+  $("in-subs").value=subs;
+  $("subs-hint").textContent="Auto-filled from "+name+" ("+fmt(subs)+" subscribers, live). Edit if needed. Watch hours + Shorts views are private — add them from your Earn tab.";
+  calc();
+  /* 2) Topic scorer: ranked = top videos (scored by views) + derived suggestions */
+  var bestViews=tops.length?Math.max.apply(null,tops.map(function(v){return +v.views||0})):0;
+  var items=tops.slice(0,5).map(function(v,i){
+    var views=+v.views||0;
+    var score=views>0&&bestViews>0?clamp(6+3.5*(Math.log(1+views)/Math.log(1+bestViews)),5,9.5):5;
+    return {title:coreTitle(v.title),score:Math.round(score*10)/10,
+      meta:fmt(views)+" views"+(v.likes!=null?" · "+fmt(+v.likes||0)+" likes":"")+" · your #"+(i+1)+" video"+(v.published?" · "+String(v.published).slice(0,10):"")};
+  });
+  ideas.forEach(function(d2){
+    items.push({title:d2.title,score:parseFloat(d2.score)||8,meta:"Suggested next · "+d2.why});
+  });
+  ranked=items.sort(function(a,b){return b.score-a.score}).slice(0,10);
+  renderRanked();
+  $("topic-chips").innerHTML=ideas.slice(0,4).map(function(d2,i){
+    return "<button type='button' class='chip' data-c='"+Math.max(6,9-i)+"' data-v='8' data-e='8'></button>";
+  }).join("");
+  Array.prototype.forEach.call($("topic-chips").children,function(ch,i){ch.textContent=ideas[i].title});
+  $("topic-chips-hint").textContent="Suggestions from "+name+"'s top videos — tap one to score it, or edit the ranked list freely.";
+  if(ideas.length){
+    $("topic-input").value=ideas[0].title.slice(0,140);
+    $("s-curiosity").value=9;$("s-visual").value=8;$("s-evergreen").value=8;topicScore();
+    $("topic-msg").textContent="Auto-filled from "+name+": "+tops.length+" top video(s) + "+ideas.length+" suggested topics, ranked by score.";
+  }
+  /* 3) Thumbnail checker: top video title + actual thumbnail + suggested text */
+  var best=tops.length?tops[0]:null;
+  if(best){
+    $("thumb-title").value=best.title||"";
+    $("thumb-text").value=suggestThumbText(best.title);
+    var url=thumbUrl(best);
+    if(url){
+      $("thumb-img-large").src=url;$("thumb-img-small").src=url;
+      $("thumb-img-large").alt="Actual thumbnail of your top video: "+(best.title||"");
+      $("thumb-img-small").alt="Actual thumbnail of your top video at feed size";
+      $("thumb-large").classList.add("has-img");$("thumb-small").classList.add("has-img");
+      $("thumb-large").classList.remove("show-overlay");$("thumb-small").classList.remove("show-overlay");
+      $("thumb-overlay-toggle").hidden=false;
+      $("thumb-overlay-toggle").textContent="Preview my text on the thumbnail";
+      $("thumb-caption").textContent="Your actual thumbnail at feed size ("+fmt(+best.views||0)+" views) — can you still read it?";
+      $("thumb-text-hint").textContent="Suggested from your top video's title — edit freely. Preview shows your real thumbnail; use the button to overlay your text.";
+    }else{
+      $("thumb-large").classList.remove("has-img");$("thumb-small").classList.remove("has-img");
+      $("thumb-overlay-toggle").hidden=true;
+      $("thumb-caption").textContent="Feed size — can you still read it?";
+      $("thumb-text-hint").textContent="Suggested from your top video's title — edit freely. (No thumbnail image was returned for this video, so this is a text preview.)";
+    }
+  }
+  thumbCheck();
+  /* 4) Growth Sprint: prefill top suggestion */
+  if(sprint.stage>=0&&sprint.stage<6){sprint={stage:-1,topic:"",log:[]};$("sprint-log").innerHTML="";renderSprint()}
+  if(ideas.length)$("sprint-topic").value=ideas[0].title.slice(0,140);
+  $("sprint-hint").textContent="Prefilled with the top suggestion for "+name+" — edit it or press Start sprint.";
+}
+function disconnectTools(){
+  if(!connectedChannel)return;
+  connectedChannel="";
+  ["connected-calc","connected-topic","connected-thumb","connected-sprint"].forEach(function(id){$(id).hidden=true;$(id).innerHTML=""});
+  ["in-subs","in-hours","in-shorts","in-avd"].forEach(function(id){$(id).value=""});
+  $("subs-hint").textContent="Auto-filled from your channel when you analyze it above — or type it yourself.";
+  calc();
+  ranked=[];renderRanked();
+  $("topic-chips").innerHTML="";$("topic-input").value="";$("topic-msg").textContent="";
+  $("topic-chips-hint").textContent="Analyze a channel above — suggestions from its top videos will appear here as one-tap topics.";
+  $("thumb-title").value="";$("thumb-text").value="";
+  $("thumb-img-large").removeAttribute("src");$("thumb-img-small").removeAttribute("src");
+  $("thumb-large").classList.remove("has-img","show-overlay");$("thumb-small").classList.remove("has-img","show-overlay");
+  $("thumb-overlay-toggle").hidden=true;
+  $("thumb-caption").textContent="Feed size — can you still read it?";
+  $("thumb-text-hint").textContent="Ideal: 0–5 big words. One focal object, one curiosity gap.";
+  thumbCheck();
+  sprint={stage:-1,topic:"",log:[]};$("sprint-log").innerHTML="";$("sprint-topic").value="";
+  $("sprint-hint").textContent="Analyze a channel above and the top suggested topic fills in here — or type your own.";
+  renderSprint();
+}
+
 /* ---------- Channel growth analyzer (live backend) ---------- */
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var AN_API="https://channel-analyzer.misaalstudioofficial.workers.dev/analyze?channel=";
@@ -1059,6 +1204,7 @@ function anClearReport(title,body){
   $("an-result").innerHTML="<h3>"+esc(title)+"</h3><p class='muted'>"+esc(body)+"</p>";
 }
 function anClearAll(focusLink){
+  disconnectTools();
   $("an-link").value="";
   $("an-error").textContent=""; anForLink="";
   anClearReport("No channel analyzed yet","Paste your channel link, then press Analyze my channel. Our agents will research your channel and find your competitors automatically.");
@@ -1068,7 +1214,8 @@ function anClearAll(focusLink){
 $("an-link").addEventListener("input",function(){
   var v=this.value.trim();
   if(anHasReport&&v!==anForLink){
-    anClearReport("Channel changed — previous report cleared","Press Analyze my channel to research "+(v||"the new channel")+" live.");
+    disconnectTools();
+    anClearReport("Channel changed — previous report cleared","Press Analyze my channel to research "+(v||"the new channel")+" live. All tools below were cleared too, so no old numbers remain.");
   }
   $("an-error").textContent="";
   anValidate();
@@ -1154,7 +1301,9 @@ $("an-form").addEventListener("submit",function(e){
       topsHtml="<p class='an-h'>Your current top videos</p><ol class='ranked'>"+
         tops.slice(0,10).map(function(v,i){
           var when=v.published?(" · "+String(v.published).slice(0,10)):"";
-          return "<li><span class='rank'>"+(i+1)+"</span><span class='t'>"+esc(v.title||"Untitled")+"<span style='display:block;color:var(--muted);font-size:12.5px;font-weight:600'>"+fmt(+v.views||0)+" views"+esc(when)+"</span></span><span class='s'>"+fmt(+v.views||0)+"</span></li>";
+          var likes=(v.likes!=null)?(" · "+fmt(+v.likes||0)+" likes"):"";
+          var tu=thumbUrl(v);
+          return "<li><span class='rank'>"+(i+1)+"</span>"+(tu?"<img class='top-thumb' src='"+esc(tu)+"' alt='Thumbnail: "+esc(v.title||"")+"' loading='lazy'>":"")+"<span class='t'>"+esc(v.title||"Untitled")+"<span style='display:block;color:var(--muted);font-size:12.5px;font-weight:600'>"+fmt(+v.views||0)+" views"+esc(likes)+esc(when)+"</span></span><span class='s'>"+fmt(+v.views||0)+"</span></li>";
         }).join("")+"</ol>";
     }
 
@@ -1185,24 +1334,24 @@ $("an-form").addEventListener("submit",function(e){
       cpText="COMPETITORS: No close competitors found yet.\n\n";
     }
 
-    var templates=[
-      ["The hidden system behind your most-watched topic","Show the parts nobody sees — maps, diagrams, scale. Visual topics hold retention."],
-      ["What happens when it fails?","Failure and consequence is your strongest hook. Open on the worst case, then explain why."],
-      ["The mistake almost everyone makes","Mistake framing earns clicks from beginners and experts alike. End with the fix."],
-      ["How it actually works — in one diagram","One visual, built up step by step. Highly shareable, evergreen search value."],
-      ["Explained at 3 scales: tiny, human, giant","Scale reveals are made for Shorts discovery and long-form watch time together."],
-      ["Why it works differently than you think","Curiosity gap + a clear payoff. Film the long version, cut the single best reveal into a Short."]
-    ];
-    var ideas=templates.map(function(tp,i){
-      return {title:tp[0],why:tp[1],score:(9.2-i*0.35).toFixed(1)};
-    });
-    if(best)ideas.unshift({title:"Sequel: "+best.title+" — Part 2",why:"Your proven winner ("+fmt(bestViews)+" views) already has demand. A follow-up is the lowest-risk video you can make next.",score:"9.5"});
+    var ideas=[];
+    if(tops.length){
+      ideas.push({title:"Sequel: "+coreTitle(best.title)+" — Part 2",why:"Your proven winner ("+fmt(bestViews)+" views) already has demand. A follow-up is the lowest-risk video you can make next.",score:"9.5"});
+      if(tops[1])ideas.push({title:coreTitle(tops[1].title)+" — Part 2",why:"Your #2 video ("+fmt(+tops[1].views||0)+" views) shows this topic works for your audience. Extend it before trying unproven ideas.",score:"9.1"});
+      if(tops[2])ideas.push({title:"More like: "+coreTitle(tops[2].title),why:"Your #3 video ("+fmt(+tops[2].views||0)+" views) — make the next episode in this same series/format.",score:"8.8"});
+      ideas.push({title:coreTitle(best.title)+" — extended version",why:"A longer cut of your best topic builds watch hours while Shorts from it drive discovery.",score:"8.5"});
+      ideas.push({title:"Best of "+name+": your top videos in one compilation",why:"Repackage proven winners ("+fmt(views)+" total views so far) into one bingeable video for new viewers.",score:"8.2"});
+      ideas.push({title:"New episode: same series as “"+coreTitle(best.title)+"”",why:"Keep the format viewers already clicked, change only the subject — consistency compounds.",score:"8.0"});
+    }else{
+      ideas.push({title:"Your first series: pick one repeatable format and make episode 1",why:"No top videos yet — a repeatable series gives viewers a reason to subscribe.",score:"9.0"});
+      ideas.push({title:"Introduce "+name+": what this channel will do every week",why:"A clear promise converts first-time viewers into subscribers.",score:"8.5"});
+    }
 
     var longPerWeek=cadence>=2?Math.max(1,Math.round(cadence/2)):cadence;
     var shortsPerWeek=Math.max(0,cadence-longPerWeek);
 
     $("an-result").innerHTML=
-      "<h3>Report for "+esc(name)+"</h3><p class='muted'>Live public data fetched for "+esc(link)+".</p><p class='muted'>"+fmt(subs)+" subscribers · "+fmt(views)+" total views · "+fmt(videos)+" videos</p>"+
+      "<h3>Report for "+esc(name)+"</h3><p class='muted'>Live public data fetched for "+esc(link)+".</p><p class='muted' style='color:var(--teal);font-weight:700'>✓ Connected — Monetization Calculator, Topic Scorer, Thumbnail Checker and Growth Sprint below are now auto-filled with "+esc(name)+"'s data.</p><p class='muted'>"+fmt(subs)+" subscribers · "+fmt(views)+" total views · "+fmt(videos)+" videos</p>"+
       "<div class='an-cards'>"+
         "<div class='an-card'><div class='v'>"+fmt(subs)+"</div><div class='l'>Subscribers</div></div>"+
         "<div class='an-card'><div class='v'>"+fmt(views)+"</div><div class='l'>Total views</div></div>"+
@@ -1263,9 +1412,10 @@ $("an-form").addEventListener("submit",function(e){
       setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
     });
     $("an-again").addEventListener("click",function(){anClearAll(true)});
+    connectTools(name,subs,tops,ideas);
     anHasReport=true; anForLink=link;
     var st=$("an-status"); st.className="an-status ready";
-    st.textContent="Report ready for "+name+" — change the channel link and the old report clears automatically.";
+    st.textContent="Report ready for "+name+" — all tools below are connected and auto-filled. Change the channel link and everything clears for the next channel.";
     $("an-result").scrollIntoView({behavior:"smooth",block:"nearest"});
   }).catch(function(err){
     var msg=(err&&err.message)||String(err);
@@ -1311,9 +1461,9 @@ function runChecks(){
   }catch(e){row("Topic Scorer","#topic",false,"Check failed: "+e.message)}
   try{
     var keepTh=[$("thumb-title").value,$("thumb-text").value];
-    $("thumb-title").value="Why Giant Ships Keep Getting Stuck";
-    $("thumb-text").value="WORLD STOPPED";fireInput($("thumb-text"));
-    var thumbOk=$("thumb-score").textContent.indexOf("100")>-1&&$("preview-text").textContent==="WORLD STOPPED";
+    $("thumb-title").value="A Clear Test Title";
+    $("thumb-text").value="BIG RESULT";fireInput($("thumb-text"));
+    var thumbOk=$("thumb-score").textContent.indexOf("100")>-1&&$("preview-text").textContent==="BIG RESULT";
     $("thumb-title").value=keepTh[0];$("thumb-text").value=keepTh[1];fireInput($("thumb-text"));
     row("Thumbnail Checker","#thumbnail",thumbOk,
       "Known-good pair correctly scored 100/100 with the live preview updated; your title and text were restored.");
