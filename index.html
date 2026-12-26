@@ -265,6 +265,39 @@ input::placeholder{color:var(--muted2)}
   .principles{grid-template-columns:1fr}
   .score-box{flex-direction:column;align-items:flex-start;gap:8px}
 }
+/* Agent status self-check */
+.status-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-bottom:14px}
+.status-head{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.status-head h3{margin:0;font-size:18px}
+.status-head p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+.status-rows{display:grid;gap:0;margin-top:10px}
+.status-row{display:grid;grid-template-columns:minmax(170px,.8fr) auto minmax(0,1.4fr) auto;gap:12px;align-items:center;padding:11px 2px;border-top:1px solid var(--line);font-size:14px}
+.status-row .sname{font-weight:750}
+.status-row .sevidence{color:var(--muted);font-size:13px}
+.status-row a{color:var(--amber);font-weight:700;text-decoration:none;font-size:13px;white-space:nowrap}
+.status-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:850;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.status-badge.ok{color:var(--green);background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.4)}
+.status-badge.bad{color:var(--red);background:rgba(251,113,133,.1);border:1px solid rgba(251,113,133,.4)}
+@media(max-width:700px){.status-row{grid-template-columns:1fr auto}.status-row .sevidence{grid-column:1/-1}}
+
+/* Interactive sprint */
+.sprint-controls{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:end;margin-bottom:18px}
+.sprint-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.sprint-status{font-size:14.5px;color:var(--muted);margin:14px 0 0;min-height:22px}
+.sprint-status strong{color:var(--ink)}
+.sprint-log{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:7px;font-size:13.5px;color:var(--muted)}
+.sprint-log li{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.sprint-log li strong{color:var(--teal)}
+.role .rstatus{display:inline-block;margin-top:10px;font-size:11px;font-weight:850;letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:3px 8px;background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+.role .rstatus.working{color:#1a1200;background:var(--amber);border-color:var(--amber)}
+.role .rstatus.done{color:var(--teal);border-color:rgba(45,212,191,.45)}
+.role .rstatus.gatewait{color:var(--amber);border-color:rgba(245,166,35,.55)}
+.stage .stage-state{display:block;margin-top:8px;font-size:11px;font-weight:850;letter-spacing:.05em;text-transform:uppercase;color:var(--muted2)}
+.stage.active .dot{border-color:var(--amber);background:var(--amber)}
+.stage.active .stage-state{color:var(--amber)}
+.stage.done .dot{border-color:var(--teal);background:var(--teal)}
+.stage.done .stage-state{color:var(--teal)}
+@media(max-width:700px){.sprint-controls{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -326,6 +359,18 @@ input::placeholder{color:var(--muted2)}
           <div class="kpi"><div class="label">Total running cost</div><div class="value teal">$0</div><div class="sub">Free &amp; open-source first, always</div><div class="bar"><i style="width:100%;background:var(--teal)"></i></div></div>
           <div class="kpi"><div class="label">Tasks lost in chaos test</div><div class="value green">0</div><div class="sub">SIGKILL recovery, every task verified</div><div class="bar"><i style="width:100%;background:var(--green)"></i></div></div>
           <div class="kpi"><div class="label">YAGA test suite</div><div class="value blue">13<small>/13</small></div><div class="sub">Growth Sprint engine, all passing</div><div class="bar"><i style="width:100%;background:var(--blue)"></i></div></div>
+        </div>
+
+        <div class="status-panel" id="status">
+          <div class="status-head">
+            <div>
+              <h3>Agent status — are all our tools working?</h3>
+              <p id="status-summary" aria-live="polite">Running checks in your browser…</p>
+            </div>
+            <button class="btn" type="button" id="run-checks">↻ Run checks again</button>
+          </div>
+          <div class="status-rows" id="status-rows"></div>
+          <p class="hint" style="margin-top:10px">Each check exercises the real tool on this page (known inputs in, expected result out) and then restores your values. The Channel Analyzer only runs when you paste a link, so its check confirms the form is ready — it sends nothing.</p>
         </div>
 
         <div class="grid2">
@@ -504,6 +549,7 @@ input::placeholder{color:var(--muted2)}
             </div>
             <ul class="tips" id="topic-tips"></ul>
             <button class="btn primary" id="add-topic" type="button" style="margin-top:18px">＋ Add to ranked list</button>
+            <p class="hint" id="topic-msg" aria-live="polite"></p>
           </div>
           <div>
             <label class="field">Your ranked topics</label>
@@ -582,27 +628,37 @@ input::placeholder{color:var(--muted2)}
       <section class="tool" id="sprint">
         <div class="sec-head">
           <div><h2>Growth Sprint Board</h2>
-          <p>How YAGA runs a week: an orchestrator coordinates seven specialists, and a human approves at the gates before anything reaches the public.</p></div>
+          <p>How YAGA runs a week: an orchestrator coordinates seven specialists, and a human approves at the gates before anything reaches the public. Run a sprint yourself below — the gates really block until you approve.</p></div>
           <span class="badge tealb">Human-approved</span>
         </div>
+        <div class="sprint-controls">
+          <div><label class="field" for="sprint-topic">This week's video topic</label>
+            <input type="text" id="sprint-topic" placeholder="e.g. Why giant ships keep getting stuck" maxlength="140">
+            <div class="hint">Tip: score topics above — if your ranked list has entries, the top one is used when this is empty.</div></div>
+          <button class="btn primary" type="button" id="sprint-start">▶ Start sprint</button>
+          <button class="btn" type="button" id="sprint-reset">Reset</button>
+        </div>
         <div class="roles">
-          <div class="role orch"><div class="n">ORCHESTRATOR</div><h3>Sprint Coordinator</h3><p>Owns the queue, leases, retries and deadlines. Routes work, recovers failures, reports evidence.</p></div>
-          <div class="role"><div class="n">SPECIALIST 1</div><h3>Topic Strategist</h3><p>Ranks ideas by curiosity, visual potential and evergreen value.</p></div>
-          <div class="role"><div class="n">SPECIALIST 2</div><h3>Script Writer</h3><p>Turns the approved topic into a structured, sourced script.</p></div>
-          <div class="role"><div class="n">SPECIALIST 3</div><h3>Visual Designer</h3><p>Maps, diagrams and 3D-style reveals that show the system.</p></div>
-          <div class="role"><div class="n">SPECIALIST 4</div><h3>Packaging</h3><p>Title and thumbnail variants built to complement, not repeat.</p></div>
-          <div class="role"><div class="n">SPECIALIST 5</div><h3>Distribution</h3><p>Prepares posts and drafts — never publishes without approval.</p></div>
-          <div class="role"><div class="n">SPECIALIST 6</div><h3>Quality Assurance</h3><p>Fact-checks claims, verifies figures, blocks clickbait drift.</p></div>
-          <div class="role"><div class="n">SPECIALIST 7</div><h3>Analytics</h3><p>Read-only metrics: CTR, retention, subs per 1k views, watch hours.</p></div>
+          <div class="role orch" data-role="coordinator"><div class="n">ORCHESTRATOR</div><h3>Sprint Coordinator</h3><p>Owns the queue, leases, retries and deadlines. Routes work, recovers failures, reports evidence.</p><span class="rstatus" data-role-status>Waiting</span></div>
+          <div class="role" data-role="strategist"><div class="n">SPECIALIST 1</div><h3>Topic Strategist</h3><p>Ranks ideas by curiosity, visual potential and evergreen value.</p><span class="rstatus" data-role-status>Waiting</span></div>
+          <div class="role" data-role="writer"><div class="n">SPECIALIST 2</div><h3>Script Writer</h3><p>Turns the approved topic into a structured, sourced script.</p><span class="rstatus" data-role-status>Waiting</span></div>
+          <div class="role" data-role="visual"><div class="n">SPECIALIST 3</div><h3>Visual Designer</h3><p>Maps, diagrams and 3D-style reveals that show the system.</p><span class="rstatus" data-role-status>Waiting</span></div>
+          <div class="role" data-role="packaging"><div class="n">SPECIALIST 4</div><h3>Packaging</h3><p>Title and thumbnail variants built to complement, not repeat.</p><span class="rstatus" data-role-status>Waiting</span></div>
+          <div class="role" data-role="distribution"><div class="n">SPECIALIST 5</div><h3>Distribution</h3><p>Prepares posts and drafts — never publishes without approval.</p><span class="rstatus" data-role-status>Waiting</span></div>
+          <div class="role" data-role="qa"><div class="n">SPECIALIST 6</div><h3>Quality Assurance</h3><p>Fact-checks claims, verifies figures, blocks clickbait drift.</p><span class="rstatus" data-role-status>Waiting</span></div>
+          <div class="role" data-role="analytics"><div class="n">SPECIALIST 7</div><h3>Analytics</h3><p>Read-only metrics: CTR, retention, subs per 1k views, watch hours.</p><span class="rstatus" data-role-status>Waiting</span></div>
         </div>
         <div class="pipeline">
-          <div class="stage"><span class="dot"></span><h4>1 · Research</h4><p>Topics ranked with scored evidence.</p></div>
-          <div class="stage gate"><span class="dot"></span><h4>2 · Topic approval</h4><p>A human picks what gets made.</p><span class="gate-tag">Approval gate</span></div>
-          <div class="stage"><span class="dot"></span><h4>3 · Produce</h4><p>Script, visuals and packaging drafted.</p></div>
-          <div class="stage"><span class="dot"></span><h4>4 · QA review</h4><p>Facts, figures and claims verified.</p></div>
-          <div class="stage gate"><span class="dot"></span><h4>5 · Publish approval</h4><p>Nothing goes public unapproved.</p><span class="gate-tag">Approval gate</span></div>
-          <div class="stage"><span class="dot"></span><h4>6 · Measure</h4><p>Results feed the next sprint's ranking.</p></div>
+          <div data-stage="0" class="stage"><span class="dot"></span><h4>1 · Research</h4><p>Topics ranked with scored evidence.</p><span class="stage-state">Waiting</span></div>
+          <div data-stage="1" class="stage gate"><span class="dot"></span><h4>2 · Topic approval</h4><p>A human picks what gets made.</p><span class="gate-tag">Approval gate</span><span class="stage-state">Waiting</span></div>
+          <div data-stage="2" class="stage"><span class="dot"></span><h4>3 · Produce</h4><p>Script, visuals and packaging drafted.</p><span class="stage-state">Waiting</span></div>
+          <div data-stage="3" class="stage"><span class="dot"></span><h4>4 · QA review</h4><p>Facts, figures and claims verified.</p><span class="stage-state">Waiting</span></div>
+          <div data-stage="4" class="stage gate"><span class="dot"></span><h4>5 · Publish approval</h4><p>Nothing goes public unapproved.</p><span class="gate-tag">Approval gate</span><span class="stage-state">Waiting</span></div>
+          <div data-stage="5" class="stage"><span class="dot"></span><h4>6 · Measure</h4><p>Results feed the next sprint's ranking.</p><span class="stage-state">Waiting</span></div>
         </div>
+        <p class="sprint-status" id="sprint-status" aria-live="polite">No sprint running. Enter a topic and press <strong>Start sprint</strong> — the specialists work stage by stage, and nothing passes an approval gate without you.</p>
+        <div class="sprint-actions" id="sprint-actions"></div>
+        <ol class="sprint-log" id="sprint-log" aria-label="Sprint evidence log"></ol>
       </section>
 
       <footer>
@@ -657,7 +713,7 @@ seg.addEventListener("click",function(e){
 });
 $("task-count").addEventListener("input",function(){
   $("task-out").textContent=fmt(+this.value);
-  if(!simTimer){$("st-queue").textContent=fmt(+this.value)}
+  if(!simTimer)resetSim();
 });
 function drawChart(total){
   var c=$("sim-chart"),ctx=c.getContext("2d");
@@ -813,7 +869,8 @@ function renderRanked(){
 }
 $("add-topic").addEventListener("click",function(){
   var title=$("topic-input").value.trim();
-  if(!title){$("topic-input").focus();$("topic-input").placeholder="Type a topic first — then add it";return}
+  if(!title){$("topic-input").focus();$("topic-input").placeholder="Type a topic first — then add it";$("topic-msg").textContent="Type a topic first, then add it to the ranked list.";return}
+  $("topic-msg").textContent="Added \u201C"+title+"\u201D at "+topicScore().toFixed(1)+"/10 — the list re-ranks automatically.";
   ranked.push({title:title,score:topicScore()});
   ranked.sort(function(a,b){return b.score-a.score});
   $("topic-input").value="";
@@ -850,7 +907,8 @@ function thumbCheck(){
   if(longest>11){checks.push(["warn","A very long word (\""+tw.filter(function(w){return w.length===longest})[0]+"\")","Long words force smaller type. Find a shorter synonym."]);score-=10}
   else if(tw.length){checks.push(["ok","Word lengths fit big type","Short words let the text fill the frame at feed size."])}
   /* Title length */
-  if(title.trim().length>60){checks.push(["warn","Title is "+title.trim().length+" characters","Titles over ~60 characters get truncated in feeds. Front-load the hook."]);score-=10}
+  if(!title.trim()){checks.push(["warn","No title yet","The title explains what the thumbnail teases — add one so the pair can be checked for repetition and length."]);score-=10}
+  else if(title.trim().length>60){checks.push(["warn","Title is "+title.trim().length+" characters","Titles over ~60 characters get truncated in feeds. Front-load the hook."]);score-=10}
   else if(title.trim()){checks.push(["ok","Title length is feed-safe","The full hook survives truncation on mobile."])}
   score=clamp(Math.round(score),0,100);
   $("thumb-score").innerHTML=score+"<small>/100</small>";
@@ -864,6 +922,123 @@ function thumbCheck(){
 $("thumb-title").addEventListener("input",thumbCheck);
 $("thumb-text").addEventListener("input",thumbCheck);
 thumbCheck();
+
+/* ---------- Growth Sprint (interactive board) ---------- */
+/* Pure transition function: returns the next stage, or -2 when the action is
+   not allowed at this stage (approval gates accept only approve/reject). */
+function sprintAdvance(stage,action){
+  var map={
+    "-1":{start:0},
+    "0":{complete:1},
+    "1":{approve:2,reject:0},
+    "2":{complete:3},
+    "3":{pass:4,fail:2},
+    "4":{approve:5,reject:2},
+    "5":{complete:6},
+    "6":{}
+  };
+  var next=(map[String(stage)]||{})[action];
+  return next===undefined?-2:next;
+}
+var SPRINT_STAGES=["Research","Topic approval","Produce","QA review","Publish approval","Measure"];
+var sprint={stage:-1,topic:"",log:[]};
+var SPRINT_ACTIONS={
+  "0":[["complete","✓ Research done — send to topic approval","primary"]],
+  "1":[["approve","✓ Approve topic","primary"],["reject","↩ Send back to research",""]],
+  "2":[["complete","✓ Production done — send to QA","primary"]],
+  "3":[["pass","✓ QA passed — send to publish approval","primary"],["fail","↩ QA failed — back to production",""]],
+  "4":[["approve","✓ Approve publishing","primary"],["reject","↩ Not yet — back to production",""]],
+  "5":[["complete","✓ Measurement done — close sprint","primary"]]
+};
+var SPRINT_ROLES={
+  "-1":{coordinator:["Ready",""]},
+  "0":{coordinator:["Working","working"],strategist:["Working","working"]},
+  "1":{coordinator:["Needs your approval","gatewait"],strategist:["Done","done"]},
+  "2":{coordinator:["Working","working"],strategist:["Done","done"],writer:["Working","working"],visual:["Working","working"],packaging:["Working","working"]},
+  "3":{coordinator:["Working","working"],strategist:["Done","done"],writer:["Done","done"],visual:["Done","done"],packaging:["Done","done"],qa:["Working","working"]},
+  "4":{coordinator:["Needs your approval","gatewait"],strategist:["Done","done"],writer:["Done","done"],visual:["Done","done"],packaging:["Done","done"],qa:["Done","done"],distribution:["Needs your approval","gatewait"]},
+  "5":{coordinator:["Working","working"],strategist:["Done","done"],writer:["Done","done"],visual:["Done","done"],packaging:["Done","done"],qa:["Done","done"],distribution:["Done","done"],analytics:["Working","working"]},
+  "6":{coordinator:["Done","done"],strategist:["Done","done"],writer:["Done","done"],visual:["Done","done"],packaging:["Done","done"],qa:["Done","done"],distribution:["Done","done"],analytics:["Done","done"]}
+};
+function sprintLog(msg){
+  sprint.log.push(msg);
+  $("sprint-log").innerHTML=sprint.log.map(function(m,i){
+    return "<li><strong>"+(i+1)+".</strong> "+m+"</li>";
+  }).join("");
+}
+function renderSprint(){
+  var stage=sprint.stage;
+  document.querySelectorAll("[data-stage]").forEach(function(el){
+    var i=+el.getAttribute("data-stage");
+    el.classList.toggle("done",stage>i||stage===6);
+    el.classList.toggle("active",stage===i);
+    el.querySelector(".stage-state").textContent=
+      stage===6||stage>i?"Done":stage===i?(i===1||i===4?"Waiting for your approval":"In progress"):"Waiting";
+  });
+  var roleMap=SPRINT_ROLES[String(stage)]||{};
+  document.querySelectorAll("[data-role]").forEach(function(el){
+    var st=roleMap[el.getAttribute("data-role")]||["Waiting",""];
+    var badge=el.querySelector("[data-role-status]");
+    badge.textContent=st[0];
+    badge.className="rstatus"+(st[1]?" "+st[1]:"");
+  });
+  var status=$("sprint-status"), actions=$("sprint-actions");
+  actions.innerHTML="";
+  $("sprint-start").disabled=stage>=0&&stage<6;
+  $("sprint-start").textContent=stage===6?"▶ Start a new sprint":"▶ Start sprint";
+  if(stage===-1){
+    status.innerHTML="No sprint running. Enter a topic and press <strong>Start sprint</strong> — the specialists work stage by stage, and nothing passes an approval gate without you.";
+    return;
+  }
+  if(stage===6){
+    status.innerHTML="✅ <strong>Sprint complete</strong> for “"+esc(sprint.topic)+"” — researched, approved, produced, QA-checked, publish-approved and measured. Results feed next week's ranking.";
+    return;
+  }
+  var gate=stage===1||stage===4;
+  status.innerHTML="Sprint for <strong>“"+esc(sprint.topic)+"”</strong> — stage "+(stage+1)+" of 6: <strong>"+SPRINT_STAGES[stage]+"</strong>."+
+    (gate?" This is an approval gate: the agents cannot continue until you decide.":"");
+  (SPRINT_ACTIONS[String(stage)]||[]).forEach(function(a){
+    var b=document.createElement("button");
+    b.type="button";b.className="btn"+(a[2]?" "+a[2]:"");b.textContent=a[1];
+    b.addEventListener("click",function(){sprintDo(a[0])});
+    actions.appendChild(b);
+  });
+}
+function sprintDo(action){
+  var from=sprint.stage, next=sprintAdvance(from,action);
+  if(next===-2)return;
+  sprint.stage=next;
+  var topic="“"+esc(sprint.topic)+"”";
+  if(action==="start")sprintLog("Sprint started for "+topic+" — Topic Strategist researching, Coordinator owning the queue.");
+  else if(from===0)sprintLog("Research complete — topic ranked with scored evidence, sent to the topic approval gate.");
+  else if(from===1&&action==="approve")sprintLog("You approved the topic — Script Writer, Visual Designer and Packaging are producing.");
+  else if(from===1)sprintLog("You sent it back — Strategist re-ranking topics. Nothing was produced without approval.");
+  else if(from===2)sprintLog("Production complete — script, visuals and packaging drafted, sent to QA.");
+  else if(from===3&&action==="pass")sprintLog("QA passed — facts and figures verified, sent to the publish approval gate. Distribution is holding drafts.");
+  else if(from===3)sprintLog("QA failed it — back to production. Nothing reaches the public unchecked.");
+  else if(from===4&&action==="approve")sprintLog("You approved publishing — Distribution may release the drafts; Analytics starts measuring.");
+  else if(from===4)sprintLog("You held publishing — back to production. Nothing went public without your approval.");
+  else if(from===5)sprintLog("Measurement complete — CTR, retention and subs per 1k views recorded for next sprint's ranking. Sprint closed.");
+  renderSprint();
+}
+$("sprint-start").addEventListener("click",function(){
+  var topic=$("sprint-topic").value.trim();
+  if(!topic&&ranked.length){topic=ranked[0].title;$("sprint-topic").value=topic}
+  if(!topic){
+    $("sprint-status").innerHTML="<strong>Type this week's video topic first</strong> — or score one above and add it to your ranked list, and the sprint will use your top topic.";
+    $("sprint-topic").focus();
+    return;
+  }
+  sprint={stage:-1,topic:topic,log:[]};
+  $("sprint-log").innerHTML="";
+  sprintDo("start");
+});
+$("sprint-reset").addEventListener("click",function(){
+  sprint={stage:-1,topic:"",log:[]};
+  $("sprint-log").innerHTML="";
+  renderSprint();
+});
+renderSprint();
 
 /* ---------- Channel growth analyzer (live backend) ---------- */
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -1103,6 +1278,76 @@ $("an-form").addEventListener("submit",function(e){
     if(!anHasReport)anValidate();
   });
 });
+
+/* ---------- Agent status self-check ---------- */
+function fireInput(el){el.dispatchEvent(new Event("input",{bubbles:true}))}
+function runChecks(){
+  var rows=[];
+  function row(name,href,ok,evidence){rows.push({name:name,href:href,ok:!!ok,evidence:evidence})}
+  try{
+    var cells=agentsEl.children.length;
+    var queueOk=simTimer?true:($("st-queue").textContent===fmt(+$("task-count").value));
+    row("Fleet Simulator","#simulator",cells===fleet&&queueOk&&!!$("run-sim"),
+      cells+" agent cells rendered for a fleet of "+fleet+"; queue shows "+$("st-queue").textContent+" tasks; Run "+(simTimer?"is running now":"button ready")+".");
+  }catch(e){row("Fleet Simulator","#simulator",false,"Check failed: "+e.message)}
+  try{
+    var keepC=[$("in-subs").value,$("in-hours").value];
+    $("in-subs").value="1500";$("in-hours").value="9000";fireInput($("in-subs"));
+    var calcOk=$("calc-verdict").textContent.indexOf("clear of both bars")>-1&&
+               $("cur-state").textContent.indexOf("Eligible")>-1;
+    $("in-subs").value=keepC[0];$("in-hours").value=keepC[1];fireInput($("in-subs"));
+    row("Monetization Calculator","#calculator",calcOk,
+      "Test input 1,500 subs + 9,000 watch hours correctly returned “Eligible” for both the current and 2027 tiers; your numbers were restored.");
+  }catch(e){row("Monetization Calculator","#calculator",false,"Check failed: "+e.message)}
+  try{
+    var keepT=[$("s-curiosity").value,$("s-visual").value,$("s-evergreen").value];
+    $("s-curiosity").value="10";$("s-visual").value="10";$("s-evergreen").value="10";
+    fireInput($("s-curiosity"));
+    var topicOk=$("topic-score").textContent.indexOf("10.0")>-1&&$("topic-verdict").textContent==="Make this first";
+    $("s-curiosity").value=keepT[0];$("s-visual").value=keepT[1];$("s-evergreen").value=keepT[2];
+    fireInput($("s-curiosity"));
+    row("Topic Scorer","#topic",topicOk,
+      "Test sliders 10/10/10 correctly scored 10.0/10 (“Make this first”); your sliders were restored. Ranked list currently holds "+ranked.length+" topic(s).");
+  }catch(e){row("Topic Scorer","#topic",false,"Check failed: "+e.message)}
+  try{
+    var keepTh=[$("thumb-title").value,$("thumb-text").value];
+    $("thumb-title").value="Why Giant Ships Keep Getting Stuck";
+    $("thumb-text").value="WORLD STOPPED";fireInput($("thumb-text"));
+    var thumbOk=$("thumb-score").textContent.indexOf("100")>-1&&$("preview-text").textContent==="WORLD STOPPED";
+    $("thumb-title").value=keepTh[0];$("thumb-text").value=keepTh[1];fireInput($("thumb-text"));
+    row("Thumbnail Checker","#thumbnail",thumbOk,
+      "Known-good pair correctly scored 100/100 with the live preview updated; your title and text were restored.");
+  }catch(e){row("Thumbnail Checker","#thumbnail",false,"Check failed: "+e.message)}
+  try{
+    var path=[-1],st=-1,seq=["start","complete","approve","complete","pass","approve","complete"];
+    seq.forEach(function(a){st=sprintAdvance(st,a);path.push(st)});
+    var sprintOk=st===6&&sprintAdvance(1,"complete")===-2&&sprintAdvance(4,"complete")===-2&&
+      document.querySelectorAll("[data-role]").length===8&&
+      document.querySelectorAll("[data-stage]").length===6;
+    row("Growth Sprint","#sprint",sprintOk,
+      "Full dry-run passed Research → both approval gates → Measure; gates correctly block progress without approval. 8 agents, 6 stages on the board"+(sprint.stage>=0&&sprint.stage<6?"; your sprint is at stage "+(sprint.stage+1)+" ("+SPRINT_STAGES[sprint.stage]+")":"")+".");
+  }catch(e){row("Growth Sprint","#sprint",false,"Check failed: "+e.message)}
+  try{
+    var hasLink=$("an-link").value.trim().length>0;
+    var anOk=$("an-submit").disabled===(!hasLink||anLoading);
+    row("Channel Analyzer","#analyzer",anOk,
+      hasLink?"Form ready — Analyze is enabled for the link you entered. It runs live only when you press it."
+             :"Form ready — Analyze stays disabled until a channel link is pasted, then researches it live. Nothing was sent for this check.");
+  }catch(e){row("Channel Analyzer","#analyzer",false,"Check failed: "+e.message)}
+
+  var passed=rows.filter(function(r){return r.ok}).length;
+  $("status-rows").innerHTML=rows.map(function(r){
+    return "<div class='status-row'><span class='sname'>"+r.name+"</span>"+
+      "<span class='status-badge "+(r.ok?"ok":"bad")+"'>"+(r.ok?"✓ Working":"✕ Needs attention")+"</span>"+
+      "<span class='sevidence'>"+r.evidence+"</span>"+
+      "<a href='"+r.href+"'>Open →</a></div>";
+  }).join("");
+  $("status-summary").innerHTML=passed===rows.length
+    ? "<strong style='color:var(--green)'>"+passed+"/"+rows.length+" tools working</strong> — checked just now in your browser."
+    : "<strong style='color:var(--red)'>"+passed+"/"+rows.length+" tools working</strong> — see the flagged row below.";
+}
+$("run-checks").addEventListener("click",runChecks);
+runChecks();
 })();
 </script>
 </body>
