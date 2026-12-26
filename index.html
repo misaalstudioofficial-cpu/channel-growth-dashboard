@@ -285,7 +285,7 @@ input::placeholder{color:var(--muted2)}
     </nav>
     <div class="side-note">
       <span class="pill"><i></i>Free to use</span>
-      <p style="margin-top:10px">No login. No account. Every tool on this page runs in your browser — your inputs never leave your device.</p>
+      <p style="margin-top:10px">No login. No account. Paste a channel link and the analyzer researches it live; the other tools run in your browser.</p>
     </div>
   </aside>
 
@@ -357,16 +357,15 @@ input::placeholder{color:var(--muted2)}
       <section class="tool" id="analyzer">
         <div class="sec-head">
           <div><h2>Channel Growth Analyzer</h2>
-          <p>Enter your channel link + 5 public numbers from your channel page. You get an audit of your current videos, a competitor comparison, a concrete next-100,000-views plan, and scored content suggestions — calculated only from the numbers you enter.</p></div>
-          <span class="badge">Free · No login</span>
+          <p>Paste your channel link — we research your current videos live, compare you with a competitor if you add one, and give you a concrete next-100,000-views plan with scored content suggestions.</p></div>
+          <span class="badge">Live · Free · No login</span>
         </div>
 
         <div class="an-steps">
-          <div class="an-step"><b>Step 1</b><h3>Enter your channel link</h3><p>Your @handle or full youtube.com channel URL. This labels your report.</p></div>
-          <div class="an-step"><b>Step 2</b><h3>Add 5 public numbers</h3><p>Subscribers, total views, videos, median views and best-video views. The hint under each field shows exactly where to find it.</p></div>
-          <div class="an-step"><b>Step 3</b><h3>Press Analyze</h3><p>Audit, competitor gap, videos needed, weekly cadence and your next topics — ready to copy or download.</p></div>
+          <div class="an-step"><b>Step 1</b><h3>Paste your channel link</h3><p>Your @handle or full youtube.com channel URL. That's all we need.</p></div>
+          <div class="an-step"><b>Step 2</b><h3>We research live</h3><p>Subscribers, total views, video count, median views and your top videos — fetched from YouTube for you.</p></div>
+          <div class="an-step"><b>Step 3</b><h3>Get your plan</h3><p>Competitor gap, videos needed for the next 100,000 views, and the topics to make next.</p></div>
         </div>
-        <div class="an-note"><strong>How this works:</strong> a link alone can't pull live YouTube data on this page — that needs a server holding an API key, and no key is stored here. So you copy 5 public numbers from your channel page (about 30 seconds), and everything calculates instantly in your browser.</div>
 
         <div class="an-grid">
           <form id="an-form" novalidate>
@@ -374,61 +373,30 @@ input::placeholder{color:var(--muted2)}
               <button class="btn" type="button" id="an-load-example">Load example (@misaalstudiourdu)</button>
               <button class="btn" type="button" id="an-clear">Clear / analyze another channel</button>
             </div>
-            <p class="hint" style="margin:0 0 18px">The form starts empty on purpose. Load the example only if you want to see a sample report first — your own report uses only numbers you type here.</p>
             <p class="an-sub">Your channel</p>
             <div class="an-fields">
               <div class="full"><label class="field" for="an-link">Channel link or @handle</label>
                 <input type="text" id="an-link" placeholder="@yourchannel or youtube.com/@yourchannel" autocomplete="off">
-                <div class="hint">This labels your report. Changing it clears the previous channel's report and numbers, so old numbers can't be reused by mistake.</div></div>
-              <div class="full"><label class="field" for="an-niche">What is your channel about?</label>
+                <div class="hint">Changing this clears the previous channel's report, so old results can't be mistaken for the new channel.</div></div>
+              <div class="full"><label class="field" for="cp-link">Competitor link or @handle <span style="color:var(--muted2)">(optional)</span></label>
+                <input type="text" id="cp-link" placeholder="youtube.com/@competitor" autocomplete="off">
+                <div class="hint">A channel you want to catch. We'll fetch their public numbers the same way and compare.</div></div>
+              <div class="full"><label class="field" for="an-niche">What is your channel about? <span style="color:var(--muted2)">(optional)</span></label>
                 <input type="text" id="an-niche" placeholder="e.g. cooking, football tactics, phone reviews" maxlength="120">
-                <div class="hint">Used to generate your content suggestions. Separate topics with commas.</div></div>
-              <div><label class="field" for="an-subs">1. Subscribers</label>
-                <input type="number" id="an-subs" min="0" placeholder="e.g. 1250" inputmode="numeric">
-                <div class="hint">On your channel page, under your channel name.</div></div>
-              <div><label class="field" for="an-views">2. Total channel views</label>
-                <input type="number" id="an-views" min="0" placeholder="e.g. 48000" inputmode="numeric">
-                <div class="hint">Channel page → “…more” / About section lists total views.</div></div>
-              <div><label class="field" for="an-videos">3. Videos published</label>
-                <input type="number" id="an-videos" min="1" placeholder="e.g. 36" inputmode="numeric">
-                <div class="hint">Same About section, next to subscribers and views.</div></div>
-              <div><label class="field" for="an-median">4. Median views per video</label>
-                <input type="number" id="an-median" min="0" placeholder="e.g. 850" inputmode="numeric">
-                <div class="hint">Videos tab: check view counts of your last 10–15 videos and pick the middle value — your typical video, not the best or worst.</div></div>
-              <div class="full"><label class="field" for="an-best-title">Your best video title</label>
-                <input type="text" id="an-best-title" placeholder="Title of your most-viewed video" maxlength="120">
-                <div class="hint">Videos tab → Sort by: Popular → the first video.</div></div>
-              <div><label class="field" for="an-best-views">5. Best video views</label>
-                <input type="number" id="an-best-views" min="0" placeholder="e.g. 12400" inputmode="numeric">
-                <div class="hint">The view count shown under that most popular video.</div></div>
+                <div class="hint">Sharpens your content suggestions. Separate topics with commas.</div></div>
               <div><label class="field" for="an-cadence">Videos you can publish / week</label>
                 <input type="number" id="an-cadence" min="0.25" step="0.25" placeholder="2" inputmode="decimal">
-                <div class="hint">Optional — leave blank for 2/week. This is your capacity, not a channel stat.</div></div>
+                <div class="hint">Optional — leave blank for 2/week.</div></div>
             </div>
-
-            <p class="an-sub">Competitor channel <span style="color:var(--muted);text-transform:none;letter-spacing:0">(optional — a channel you want to catch)</span></p>
-            <div class="an-fields">
-              <div class="full"><label class="field" for="cp-link">Competitor link or @handle</label>
-                <input type="text" id="cp-link" placeholder="youtube.com/@competitor" autocomplete="off">
-                <div class="hint">Their numbers are in the same About section on their channel page. Leave blank to skip the comparison.</div></div>
-              <div><label class="field" for="cp-subs">Their subscribers</label>
-                <input type="number" id="cp-subs" min="0" placeholder="0" inputmode="numeric"></div>
-              <div><label class="field" for="cp-views">Their total views</label>
-                <input type="number" id="cp-views" min="0" placeholder="0" inputmode="numeric"></div>
-              <div><label class="field" for="cp-videos">Their videos</label>
-                <input type="number" id="cp-videos" min="0" placeholder="0" inputmode="numeric"></div>
-              <div><label class="field" for="cp-median">Their median views / video</label>
-                <input type="number" id="cp-median" min="0" placeholder="0" inputmode="numeric"></div>
-            </div>
-
             <button class="btn primary" type="submit" id="an-submit" disabled style="width:100%;margin-top:22px;min-height:50px;font-size:16px">Analyze my channel →</button>
             <p class="an-status" id="an-status" aria-live="polite"></p>
-            <p class="hint">Analysis runs instantly in your browser. Nothing you type is uploaded or stored. Plans are estimates from the numbers you enter — genuine views only, never guaranteed.</p>
+            <p class="an-error" id="an-error" role="alert"></p>
+            <p class="hint">Only the channel link you enter is sent to the analyzer backend, which fetches public YouTube data — no API key is in this page, and nothing is stored. Plans are estimates; genuine views only, never guaranteed.</p>
           </form>
 
           <div class="an-result" id="an-result" aria-live="polite">
             <h3>No channel analyzed yet</h3>
-            <p class="muted">Enter your channel link + the 5 public numbers on the left, then press <strong style="color:var(--ink)">Analyze my channel</strong>. Nothing is pre-filled — if you want to see a sample first, use <strong style="color:var(--ink)">Load example</strong>.</p>
+            <p class="muted">Paste your channel link on the left, then press <strong style="color:var(--ink)">Analyze my channel</strong>. Or use <strong style="color:var(--ink)">Load example</strong> to see a live report first.</p>
           </div>
         </div>
       </section>
@@ -656,7 +624,7 @@ input::placeholder{color:var(--muted2)}
           <div><strong>Measurable evidence</strong><p>Every milestone is a number you can check — tests, benchmarks, verified tasks.</p></div>
           <div><strong>Genuine audience only</strong><p>Real viewers, real watch time. Never fake views, bots or engagement.</p></div>
         </div>
-        <p>Agent Fleet + YAGA — a public dashboard you can open from any shared link. No login, no tracking, and everything you type into the tools above stays in your browser.</p>
+        <p>Agent Fleet + YAGA — a public dashboard you can open from any shared link. No login, no tracking. Channel links you analyze are sent to the analyzer backend to fetch public YouTube data; other tools stay in your browser.</p>
       </footer>
     </main>
   </div>
@@ -909,16 +877,79 @@ $("thumb-title").addEventListener("input",thumbCheck);
 $("thumb-text").addEventListener("input",thumbCheck);
 thumbCheck();
 
-/* ---------- Channel growth analyzer ---------- */
+/* ---------- Channel growth analyzer (live backend) ---------- */
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function num(id){var v=parseFloat($(id).value);return isNaN(v)||v<0?0:v}
-function channelName(raw){
-  raw=(raw||"").trim(); if(!raw)return "Your channel";
-  var m=raw.match(/@([A-Za-z0-9._-]+)/); if(m)return "@"+m[1];
-  m=raw.match(/channel\/([A-Za-z0-9_-]+)/); if(m)return "Channel "+m[1].slice(0,12)+"…";
-  return raw.replace(/^https?:\/\//,"").replace(/\/$/,"");
+var AN_API="https://channel-analyzer.misaalstudioofficial.workers.dev/analyze?channel=";
+var lastReport="", anHasReport=false, anLoading=false, anForLink="";
+
+function anValidate(){
+  var has=$("an-link").value.trim().length>0;
+  $("an-submit").disabled=!has||anLoading;
+  var st=$("an-status");
+  if(anLoading){st.className="an-status";st.textContent="Researching live on YouTube…";}
+  else if(has){st.className="an-status ready";st.textContent="Ready — press Analyze and we'll fetch this channel's public data.";}
+  else{st.className="an-status";st.textContent="Paste a channel link or @handle to begin.";}
+  return has;
 }
-var lastReport="";
+function anClearReport(title,body){
+  lastReport=""; anHasReport=false;
+  $("an-result").innerHTML="<h3>"+esc(title)+"</h3><p class='muted'>"+esc(body)+"</p>";
+}
+function anClearAll(focusLink){
+  ["an-link","cp-link","an-niche","an-cadence"].forEach(function(id){$(id).value=""});
+  $("an-error").textContent=""; anForLink="";
+  anClearReport("No channel analyzed yet","Paste your channel link, then press Analyze my channel. Or use Load example to see a live report first.");
+  anValidate();
+  if(focusLink)$("an-link").focus();
+}
+$("an-clear").addEventListener("click",function(){anClearAll(true)});
+$("an-load-example").addEventListener("click",function(){
+  $("an-link").value="@misaalstudiourdu";
+  if(!$("an-niche").value.trim())$("an-niche").value="engineering, mega projects, everyday science";
+  $("an-error").textContent="";
+  anValidate();
+  $("an-form").requestSubmit ? $("an-form").requestSubmit() : $("an-submit").click();
+});
+$("an-link").addEventListener("input",function(){
+  var v=this.value.trim();
+  if(anHasReport&&v!==anForLink){
+    anClearReport("Channel changed — previous report cleared","Press Analyze my channel to research "+(v||"the new channel")+" live.");
+  }
+  $("an-error").textContent="";
+  anValidate();
+});
+["cp-link","an-niche","an-cadence"].forEach(function(id){$(id).addEventListener("input",anValidate)});
+anValidate();
+
+function fetchChannel(link){
+  var ctrl=("AbortController" in window)?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort()},25000):null;
+  return fetch(AN_API+encodeURIComponent(link),ctrl?{signal:ctrl.signal}:{})
+    .then(function(res){
+      return res.text().then(function(text){
+        var data=null; try{data=JSON.parse(text)}catch(e){}
+        if(!res.ok){
+          var msg=(data&&(data.error||data.message))||("Analyzer returned HTTP "+res.status);
+          throw new Error(typeof msg==="string"?msg:JSON.stringify(msg));
+        }
+        if(!data)throw new Error("Analyzer returned an unreadable response.");
+        if(data.error)throw new Error(typeof data.error==="string"?data.error:JSON.stringify(data.error));
+        return data;
+      });
+    })
+    .catch(function(err){
+      if(err&&err.name==="AbortError")throw new Error("The analyzer took too long to respond. Please try again.");
+      if(err instanceof TypeError)throw new Error("Could not reach the analyzer backend. Check your connection and try again.");
+      throw err;
+    })
+    .finally(function(){if(timer)clearTimeout(timer)});
+}
+function chName(d,fallback){
+  var c=d&&d.channel;
+  if(typeof c==="string"&&c.trim())return c.trim();
+  if(c&&typeof c==="object")return c.title||c.name||c.handle||fallback;
+  return (d&&(d.channel_name||d.title||d.handle))||fallback;
+}
 function cmpBlock(label,you,rival,youName,rivalName){
   var max=Math.max(you,rival,1);
   return "<div class='cmp'><div class='cmp-top'><strong>"+label+"</strong><span>"+
@@ -927,217 +958,171 @@ function cmpBlock(label,you,rival,youName,rivalName){
     "<div class='cmp-bar'><span class='who'>"+esc(rivalName)+"</span><span class='cmp-track'><i class='rival' style='width:"+(rival/max*100)+"%'></i></span><span class='num'>"+fmt(rival)+"</span></div></div>";
 }
 
-var anHasReport=false, anExampleLoaded=false, anNumbersFor="";
-var AN_REQUIRED=[
-  ["an-link","channel link"],["an-subs","subscribers"],["an-views","total views"],
-  ["an-videos","videos published"],["an-median","median views per video"],["an-best-views","best video views"]
-];
-function anMissing(){
-  var missing=[];
-  AN_REQUIRED.forEach(function(pair){
-    var id=pair[0], label=pair[1], raw=$(id).value.trim();
-    if(!raw){missing.push({id:id,label:label});return}
-    if(id==="an-link")return;
-    var v=parseFloat(raw);
-    if(isNaN(v)||v<0)missing.push({id:id,label:label+" (enter a number)"});
-    else if(id==="an-views"&&v<=0)missing.push({id:id,label:"total views (must be above 0)"});
-    else if(id==="an-videos"&&v<1)missing.push({id:id,label:"videos published (at least 1)"});
-  });
-  var views=parseFloat($("an-views").value), best=parseFloat($("an-best-views").value);
-  if(!isNaN(views)&&!isNaN(best)&&best>views)
-    missing.push({id:"an-best-views",label:"best video views (can't be more than total views)"});
-  return missing;
-}
-function anValidate(){
-  var missing=anMissing(), btn=$("an-submit"), st=$("an-status");
-  btn.disabled=missing.length>0;
-  if(missing.length){
-    st.className="an-status";
-    st.textContent="To analyze, still need: "+missing.map(function(m){return m.label}).join(", ")+".";
-  }else{
-    st.className="an-status ready";
-    st.textContent="Ready — the report will be for "+channelName($("an-link").value)+" using only the numbers you entered.";
-  }
-  return missing;
-}
-function anClearReport(title,body){
-  lastReport=""; anHasReport=false;
-  $("an-result").innerHTML="<h3>"+esc(title)+"</h3><p class='muted'>"+esc(body)+"</p>";
-}
-function anClearChannelFields(){
-  ["an-niche","an-subs","an-views","an-videos","an-median","an-best-title","an-best-views"]
-    .forEach(function(id){$(id).value=""});
-}
-function anClearAll(focusLink){
-  ["an-link","an-cadence","cp-link","cp-subs","cp-views","cp-videos","cp-median"]
-    .forEach(function(id){$(id).value=""});
-  anClearChannelFields();
-  anExampleLoaded=false; anNumbersFor="";
-  anClearReport("No channel analyzed yet",
-    "Enter a channel link + the 5 public numbers, then press Analyze my channel. Or use Load example to see a sample report first.");
-  anValidate();
-  if(focusLink)$("an-link").focus();
-}
-$("an-load-example").addEventListener("click",function(){
-  $("an-link").value="@misaalstudiourdu";
-  $("an-niche").value="engineering, mega projects, everyday science";
-  $("an-subs").value="23";
-  $("an-views").value="9700";
-  $("an-videos").value="15";
-  $("an-median").value="238";
-  $("an-best-title").value="Panama Canal";
-  $("an-best-views").value="2624";
-  $("an-cadence").value="2";
-  ["cp-link","cp-subs","cp-views","cp-videos","cp-median"].forEach(function(id){$(id).value=""});
-  anExampleLoaded=true; anNumbersFor="@misaalstudiourdu";
-  anClearReport("Example loaded — @misaalstudiourdu",
-    "These are example numbers, filled in only because you pressed Load example. Press Analyze my channel to see the sample report, or Clear / analyze another channel to enter your own.");
-  anValidate();
-  $("an-submit").focus();
-});
-$("an-clear").addEventListener("click",function(){anClearAll(true)});
-$("an-link").addEventListener("input",function(){
-  var v=this.value.trim();
-  if(anNumbersFor&&v!==anNumbersFor){
-    anClearChannelFields();
-    anExampleLoaded=false; anNumbersFor="";
-    anClearReport("Channel changed — old numbers cleared",
-      "The previous channel's report and numbers were removed so they can't be reused by mistake. Enter the 5 public numbers for "+(v?channelName(v):"the new channel")+", then press Analyze my channel.");
-  }else if(anHasReport){
-    anClearReport("Channel changed — previous report cleared",
-      "Enter or check the 5 public numbers for this channel, then press Analyze my channel.");
-  }
-  anValidate();
-});
-["an-niche","an-subs","an-views","an-videos","an-median","an-best-title","an-best-views","an-cadence",
- "cp-link","cp-subs","cp-views","cp-videos","cp-median"].forEach(function(id){
-  $(id).addEventListener("input",anValidate);
-});
-anValidate();
 $("an-form").addEventListener("submit",function(e){
   e.preventDefault();
-  var link=$("an-link").value.trim(), subs=num("an-subs"), views=num("an-views"),
-      videos=Math.max(1,num("an-videos")), median=num("an-median"),
-      bestTitle=$("an-best-title").value.trim(), bestViews=num("an-best-views"),
-      cadence=Math.max(0.25,num("an-cadence")||1);
-  var missing=anValidate();
-  if(missing.length){$(missing[0].id).focus();return}
-  var name=channelName(link);
-  var avg=views/videos, base=Math.max(median||avg,1);
-  var subsPer1k=views?subs/views*1000:0;
-  var bestShare=views?bestViews/views*100:0;
-  var milestone=Math.ceil((views+1)/100000)*100000, gap=milestone-views;
-  var atMedian=Math.ceil(gap/base), at2x=Math.ceil(gap/(base*2)), at3x=Math.ceil(gap/(base*3));
-  var weeks3x=Math.ceil(at3x/cadence), weeksMedian=Math.ceil(atMedian/cadence);
-  var medianFor90=Math.ceil(gap/(cadence*13));
+  var link=$("an-link").value.trim();
+  if(!link||anLoading){$("an-link").focus();return}
+  var cpLink=$("cp-link").value.trim();
+  var cadence=Math.max(0.25,parseFloat($("an-cadence").value)||2);
+  anLoading=true; $("an-error").textContent=""; anValidate();
+  $("an-submit").textContent="Researching…";
+  $("an-result").innerHTML="<h3>Researching "+esc(link)+"…</h3><p class='muted'>Fetching subscribers, views and current videos from YouTube"+(cpLink?" — plus your competitor":"")+". This takes a few seconds.</p>";
 
-  var findings=[];
-  if(bestShare>=25)findings.push("Hit-driven channel: your best video"+(bestTitle?" (“"+bestTitle+"”)":"")+" is "+bestShare.toFixed(1)+"% of all views. Make sequels and same-topic follow-ups — proven demand beats guessing.");
-  else if(bestViews>0)findings.push("Healthy catalogue: no single video dominates (best is "+bestShare.toFixed(1)+"% of views). Growth will come from raising the median, not chasing one viral hit.");
-  if(avg>base*2)findings.push("Your average ("+fmt(avg)+") is far above your median ("+fmt(base)+") — a few hits carry the channel. Study what those hits share: topic, title pattern, thumbnail.");
-  if(median>subs*5&&subs>0)findings.push("Discovery is working: a typical video reaches "+fmt(median)+" viewers with only "+fmt(subs)+" subscribers. Most viewers are strangers — your packaging travels.");
-  else if(subs>0&&median<subs)findings.push("A typical video ("+fmt(median)+" views) reaches fewer people than you have subscribers ("+fmt(subs)+"). Titles/thumbnails may not be pulling clicks — test new packaging on your next 5 uploads.");
-  if(subsPer1k<5)findings.push("Subscriber conversion is "+subsPer1k.toFixed(1)+" per 1,000 views. Give viewers a specific reason to subscribe: a series, a weekly promise, a next episode.");
-  else findings.push("Subscriber conversion is "+subsPer1k.toFixed(1)+" per 1,000 views — viewers who find you, stay. The lever now is more discovery, not more persuasion.");
-  findings.push("Your baseline to beat is "+fmt(base)+" views per video. Every topic should be scored before production (use the Topic Scorer below) — quality of topic moves the median more than upload volume.");
+  var mainP=fetchChannel(link);
+  var cpP=cpLink?fetchChannel(cpLink).then(function(d){return{data:d}},function(err){return{error:err}}):Promise.resolve(null);
 
-  var cpName=channelName($("cp-link").value), cpSubs=num("cp-subs"), cpViews=num("cp-views"),
-      cpVideos=num("cp-videos"), cpMedian=num("cp-median");
-  var hasCp=cpSubs>0||cpViews>0||cpMedian>0;
-  var cmpHtml="";
-  if(hasCp){
-    cmpHtml="<p class='an-h'>You vs "+esc(cpName)+"</p>"+
-      cmpBlock("Subscribers",subs,cpSubs,name,cpName)+
-      cmpBlock("Total views",views,cpViews,name,cpName)+
-      cmpBlock("Median views / video",median,cpMedian,name,cpName);
-    if(cpMedian>median&&median>0)cmpHtml+="<p class='muted'>Their typical video gets <strong style='color:var(--ink)'>"+(cpMedian/median).toFixed(1)+"×</strong> your typical video. Close that per-video gap first — subscriber totals follow.</p>";
-    else if(median>cpMedian&&cpMedian>0)cmpHtml+="<p class='muted'>Your typical video already outperforms theirs. Keep the cadence and the gap compounds.</p>";
-  }else{
-    cmpHtml="<p class='an-h'>Competitor comparison</p><p class='muted'>Add a competitor's public numbers on the left and re-run — you'll see exactly where you stand on subscribers, total views and per-video performance.</p>";
-  }
+  Promise.all([mainP,cpP]).then(function(results){
+    var d=results[0], cp=results[1];
+    var name=chName(d,link);
+    var subs=+d.subs||0, views=+d.total_views||0, videos=+d.video_count||0, median=+d.median_views||0;
+    var tops=Array.isArray(d.top_videos)?d.top_videos:[];
+    var best=tops.length?tops[0]:null;
+    var bestViews=best?(+best.views||0):0;
+    var avg=videos?views/videos:0, base=Math.max(median||avg,1);
+    var subsPer1k=views?subs/views*1000:0;
+    var bestShare=views?bestViews/views*100:0;
+    var plan=d.next_100k||{};
+    var milestone=Math.ceil((views+1)/100000)*100000;
+    var gap=(plan.gap!=null)?+plan.gap:Math.max(0,milestone-views);
+    var atMedian=(plan.videos_at_median!=null)?+plan.videos_at_median:Math.ceil(gap/base);
+    var at3x=(plan.videos_if_3x_median!=null)?+plan.videos_if_3x_median:Math.ceil(gap/(base*3));
+    var at2x=Math.ceil(gap/(base*2));
+    var weeks3x=Math.ceil(at3x/cadence), weeksMedian=Math.ceil(atMedian/cadence);
+    var medianFor90=Math.ceil(gap/(cadence*13));
 
-  var topics=$("an-niche").value.split(",").map(function(t){return t.trim()}).filter(Boolean);
-  if(!topics.length)topics=["your topic"];
-  function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
-  var templates=[
-    ["Why {t} works differently than you think","Curiosity gap + a clear payoff. Film the long version, cut the single best reveal into a Short."],
-    ["The hidden system behind {t}","Show the parts nobody sees — maps, diagrams, scale. Visual topics hold retention."],
-    ["{T}: the mistake almost everyone makes","Mistake framing earns clicks from beginners and experts alike. End with the fix."],
-    ["What happens when {t} fails?","Failure and consequence is your strongest hook. Open on the worst case, then explain why."],
-    ["How {t} actually works — in one diagram","One visual, built up step by step. Highly shareable, evergreen search value."],
-    ["{T} explained at 3 scales: tiny, human, giant","Scale reveals are made for Shorts discovery and long-form watch time together."]
-  ];
-  var ideas=templates.map(function(tp,i){
-    var t=topics[i%topics.length];
-    return {title:tp[0].replace("{t}",t).replace("{T}",cap(t)),why:tp[1],score:(9.2-i*0.35).toFixed(1)};
+    var findings=[];
+    if(best&&bestShare>=25)findings.push("Hit-driven channel: your best video (“"+best.title+"”) is "+bestShare.toFixed(1)+"% of all views. Make sequels and same-topic follow-ups — proven demand beats guessing.");
+    else if(best)findings.push("Healthy catalogue: no single video dominates (best is "+bestShare.toFixed(1)+"% of views). Growth will come from raising the median, not chasing one viral hit.");
+    if(avg>base*2)findings.push("Your average ("+fmt(avg)+") is far above your median ("+fmt(base)+") — a few hits carry the channel. Study what those hits share: topic, title pattern, thumbnail.");
+    if(median>subs*5&&subs>0)findings.push("Discovery is working: a typical video reaches "+fmt(median)+" viewers with only "+fmt(subs)+" subscribers. Most viewers are strangers — your packaging travels.");
+    else if(subs>0&&median<subs)findings.push("A typical video ("+fmt(median)+" views) reaches fewer people than you have subscribers ("+fmt(subs)+"). Titles/thumbnails may not be pulling clicks — test new packaging on your next 5 uploads.");
+    if(subsPer1k<5)findings.push("Subscriber conversion is "+subsPer1k.toFixed(1)+" per 1,000 views. Give viewers a specific reason to subscribe: a series, a weekly promise, a next episode.");
+    else findings.push("Subscriber conversion is "+subsPer1k.toFixed(1)+" per 1,000 views — viewers who find you, stay. The lever now is more discovery, not more persuasion.");
+    findings.push("Your baseline to beat is "+fmt(base)+" views per video. Score every topic before production (Topic Scorer below) — topic quality moves the median more than upload volume.");
+
+    var topsHtml="";
+    if(tops.length){
+      topsHtml="<p class='an-h'>Your current top videos</p><ol class='ranked'>"+
+        tops.slice(0,10).map(function(v,i){
+          var when=v.published?(" · "+String(v.published).slice(0,10)):"";
+          return "<li><span class='rank'>"+(i+1)+"</span><span class='t'>"+esc(v.title||"Untitled")+"<span style='display:block;color:var(--muted);font-size:12.5px;font-weight:600'>"+fmt(+v.views||0)+" views"+esc(when)+"</span></span><span class='s'>"+fmt(+v.views||0)+"</span></li>";
+        }).join("")+"</ol>";
+    }
+
+    var cmpHtml="", cpText="";
+    if(cp&&cp.data){
+      var cd=cp.data, cpName=chName(cd,cpLink);
+      var cpSubs=+cd.subs||0, cpViews=+cd.total_views||0, cpMedian=+cd.median_views||0, cpVideos=+cd.video_count||0;
+      cmpHtml="<p class='an-h'>You vs "+esc(cpName)+"</p>"+
+        cmpBlock("Subscribers",subs,cpSubs,name,cpName)+
+        cmpBlock("Total views",views,cpViews,name,cpName)+
+        cmpBlock("Median views / video",median,cpMedian,name,cpName)+
+        cmpBlock("Videos published",videos,cpVideos,name,cpName);
+      if(cpMedian>median&&median>0)cmpHtml+="<p class='muted'>Their typical video gets <strong style='color:var(--ink)'>"+(cpMedian/median).toFixed(1)+"×</strong> your typical video. Close that per-video gap first — subscriber totals follow.</p>";
+      else if(median>cpMedian&&cpMedian>0)cmpHtml+="<p class='muted'>Your typical video already outperforms theirs. Keep the cadence and the gap compounds.</p>";
+      cpText="COMPETITOR: "+cpName+" — "+fmt(cpSubs)+" subs, "+fmt(cpViews)+" views, "+fmt(cpVideos)+" videos, "+fmt(cpMedian)+" median views/video\n\n";
+    }else if(cp&&cp.error){
+      cmpHtml="<p class='an-h'>Competitor comparison</p><p class='muted'>Couldn't fetch the competitor channel: "+esc(cp.error.message||cp.error)+". Check that link and re-run.</p>";
+    }else{
+      cmpHtml="<p class='an-h'>Competitor comparison</p><p class='muted'>Add a competitor link on the left and re-run — we'll fetch their numbers live and show exactly where you stand.</p>";
+    }
+
+    var topics=$("an-niche").value.split(",").map(function(t){return t.trim()}).filter(Boolean);
+    if(!topics.length)topics=["your topic"];
+    function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+    var templates=[
+      ["Why {t} works differently than you think","Curiosity gap + a clear payoff. Film the long version, cut the single best reveal into a Short."],
+      ["The hidden system behind {t}","Show the parts nobody sees — maps, diagrams, scale. Visual topics hold retention."],
+      ["{T}: the mistake almost everyone makes","Mistake framing earns clicks from beginners and experts alike. End with the fix."],
+      ["What happens when {t} fails?","Failure and consequence is your strongest hook. Open on the worst case, then explain why."],
+      ["How {t} actually works — in one diagram","One visual, built up step by step. Highly shareable, evergreen search value."],
+      ["{T} explained at 3 scales: tiny, human, giant","Scale reveals are made for Shorts discovery and long-form watch time together."]
+    ];
+    var ideas=templates.map(function(tp,i){
+      var t=topics[i%topics.length];
+      return {title:tp[0].replace("{t}",t).replace("{T}",cap(t)),why:tp[1],score:(9.2-i*0.35).toFixed(1)};
+    });
+    if(best)ideas.unshift({title:"Sequel: "+best.title+" — Part 2",why:"Your proven winner ("+fmt(bestViews)+" views) already has demand. A follow-up is the lowest-risk video you can make next.",score:"9.5"});
+
+    var longPerWeek=cadence>=2?Math.max(1,Math.round(cadence/2)):cadence;
+    var shortsPerWeek=Math.max(0,cadence-longPerWeek);
+
+    $("an-result").innerHTML=
+      "<h3>Report for "+esc(name)+"</h3><p class='muted'>Live public data fetched for "+esc(link)+".</p><p class='muted'>"+fmt(subs)+" subscribers · "+fmt(views)+" total views · "+fmt(videos)+" videos</p>"+
+      "<div class='an-cards'>"+
+        "<div class='an-card'><div class='v'>"+fmt(subs)+"</div><div class='l'>Subscribers</div></div>"+
+        "<div class='an-card'><div class='v'>"+fmt(views)+"</div><div class='l'>Total views</div></div>"+
+        "<div class='an-card'><div class='v'>"+fmt(videos)+"</div><div class='l'>Videos</div></div>"+
+        "<div class='an-card'><div class='v'>"+fmt(avg)+"</div><div class='l'>Avg views / video</div></div>"+
+        "<div class='an-card'><div class='v'>"+fmt(median)+"</div><div class='l'>Median views / video</div></div>"+
+        "<div class='an-card'><div class='v'>"+subsPer1k.toFixed(1)+"</div><div class='l'>Subs per 1k views</div></div>"+
+      "</div>"+
+      topsHtml+
+      "<p class='an-h'>Audit — what's working, what isn't</p><ul class='an-list'>"+
+        findings.map(function(f){return "<li>"+esc(f)+"</li>"}).join("")+"</ul>"+
+      cmpHtml+
+      "<p class='an-h'>Your next 100,000 views — road to "+fmt(milestone)+"</p>"+
+      "<div class='plan'>"+
+        "<div><div class='v'>"+fmt(gap)+"</div><p>views to go to reach "+fmt(milestone)+" total</p></div>"+
+        "<div><div class='v'>"+fmt(at3x)+" videos</div><p>if you triple your median to "+fmt(base*3)+" views/video ("+fmt(atMedian)+" at today's median, "+fmt(at2x)+" at double)</p></div>"+
+        "<div><div class='v'>~"+fmt(weeks3x)+" weeks</div><p>at "+cadence+" video(s)/week with a tripled median (~"+fmt(weeksMedian)+" weeks at today's median)</p></div>"+
+      "</div>"+
+      "<ul class='an-list' style='margin-top:14px'>"+
+        "<li>Publish <strong>"+longPerWeek+" long-form + "+shortsPerWeek+" Short(s) per week</strong>: Shorts for discovery, long-form for watch hours and subscribers.</li>"+
+        "<li>To hit the goal in ~90 days you need a median of about <strong>"+fmt(medianFor90)+" views/video</strong> — that comes from topic + packaging quality, not more uploads.</li>"+
+        (best?"<li>Double down on your proven winner (“"+esc(best.title)+"”) with a sequel series before trying unproven topics.</li>":"")+
+      "</ul>"+
+      "<p class='an-h'>Content to make next — scored</p><div class='ideas'>"+
+        ideas.map(function(d2){return "<div class='idea'><span class='score'>"+d2.score+"</span><div><h4>"+esc(d2.title)+"</h4><p>"+esc(d2.why)+"</p></div></div>"}).join("")+
+      "</div>"+
+      "<div class='an-actions'><button class='btn primary' type='button' id='an-copy'>Copy report</button>"+
+      "<button class='btn' type='button' id='an-download'>Download report (.txt)</button>"+
+      "<button class='btn' type='button' id='an-again'>Clear / analyze another channel</button></div>"+
+      "<p class='hint' id='an-copy-note'>Live public data via the analyzer backend. Estimates for the plan — genuine audience growth only, no fake views, ever.</p>";
+
+    lastReport="CHANNEL GROWTH REPORT — "+name+" ("+link+")\n"+
+      fmt(subs)+" subscribers · "+fmt(views)+" total views · "+fmt(videos)+" videos\n"+
+      "Avg views/video: "+fmt(avg)+" · Median: "+fmt(median)+" · Subs per 1k views: "+subsPer1k.toFixed(1)+"\n\n"+
+      (tops.length?"TOP VIDEOS\n"+tops.slice(0,10).map(function(v,i){return (i+1)+". "+(v.title||"Untitled")+" — "+fmt(+v.views||0)+" views"+(v.published?" ("+String(v.published).slice(0,10)+")":"")}).join("\n")+"\n\n":"")+
+      "AUDIT\n"+findings.map(function(f){return "- "+f}).join("\n")+"\n\n"+cpText+
+      "NEXT 100,000 VIEWS — road to "+fmt(milestone)+"\n"+
+      "- Gap: "+fmt(gap)+" views\n"+
+      "- Videos needed: "+fmt(atMedian)+" at current median, "+fmt(at2x)+" at 2x, "+fmt(at3x)+" at 3x\n"+
+      "- At "+cadence+" video(s)/week with tripled median: ~"+fmt(weeks3x)+" weeks\n"+
+      "- Format: "+longPerWeek+" long-form + "+shortsPerWeek+" Short(s) per week\n\n"+
+      "CONTENT TO MAKE NEXT\n"+ideas.map(function(d2,i){return (i+1)+". ["+d2.score+"] "+d2.title+" — "+d2.why}).join("\n")+
+      "\n\nLive public data; plan figures are estimates. Genuine views only.";
+
+    $("an-copy").addEventListener("click",function(){
+      var note=$("an-copy-note");
+      function done(){note.textContent="Report copied — paste it anywhere."}
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(lastReport).then(done,function(){note.textContent="Copy was blocked by the browser — use Download instead."});
+      }else{note.textContent="Copy isn't available here — use Download instead."}
+    });
+    $("an-download").addEventListener("click",function(){
+      var blob=new Blob([lastReport],{type:"text/plain"});
+      var a=document.createElement("a");
+      a.href=URL.createObjectURL(blob);
+      a.download="channel-growth-report.txt";
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+    });
+    $("an-again").addEventListener("click",function(){anClearAll(true)});
+    anHasReport=true; anForLink=link;
+    var st=$("an-status"); st.className="an-status ready";
+    st.textContent="Report ready for "+name+" — change the channel link and the old report clears automatically.";
+    $("an-result").scrollIntoView({behavior:"smooth",block:"nearest"});
+  }).catch(function(err){
+    var msg=(err&&err.message)||String(err);
+    $("an-error").textContent="Couldn't analyze that channel: "+msg;
+    anClearReport("Analysis failed","The backend said: "+msg+" Check the channel link or @handle and try again.");
+  }).finally(function(){
+    anLoading=false;
+    $("an-submit").textContent="Analyze my channel →";
+    $("an-submit").disabled=!$("an-link").value.trim();
+    if(!anHasReport)anValidate();
   });
-
-  var longPerWeek=cadence>=2?Math.max(1,Math.round(cadence/2)):cadence;
-  var shortsPerWeek=Math.max(0,cadence-longPerWeek);
-
-  $("an-result").innerHTML=
-    "<h3>Report for "+esc(name)+"</h3><p class='muted'>Calculated only from the numbers you entered for this channel.</p><p class='muted'>"+fmt(subs)+" subscribers · "+fmt(views)+" total views · "+fmt(videos)+" videos"+(bestTitle?" · Best: “"+esc(bestTitle)+"” ("+fmt(bestViews)+" views)":"")+"</p>"+
-    "<div class='an-cards'>"+
-      "<div class='an-card'><div class='v'>"+fmt(avg)+"</div><div class='l'>Avg views / video</div></div>"+
-      "<div class='an-card'><div class='v'>"+fmt(base)+"</div><div class='l'>Median baseline</div></div>"+
-      "<div class='an-card'><div class='v'>"+subsPer1k.toFixed(1)+"</div><div class='l'>Subs per 1k views</div></div>"+
-    "</div>"+
-    "<p class='an-h'>Audit — what's working, what isn't</p><ul class='an-list'>"+
-      findings.map(function(f){return "<li>"+esc(f)+"</li>"}).join("")+"</ul>"+
-    cmpHtml+
-    "<p class='an-h'>Your next 100,000 views — road to "+fmt(milestone)+"</p>"+
-    "<div class='plan'>"+
-      "<div><div class='v'>"+fmt(gap)+"</div><p>views to go to reach "+fmt(milestone)+" total</p></div>"+
-      "<div><div class='v'>"+fmt(at3x)+" videos</div><p>if you triple your median to "+fmt(base*3)+" views/video ("+fmt(atMedian)+" at today's median, "+fmt(at2x)+" at double)</p></div>"+
-      "<div><div class='v'>~"+fmt(weeks3x)+" weeks</div><p>at "+cadence+" video(s)/week with a tripled median (~"+fmt(weeksMedian)+" weeks at today's median)</p></div>"+
-    "</div>"+
-    "<ul class='an-list' style='margin-top:14px'>"+
-      "<li>Publish <strong>"+longPerWeek+" long-form + "+shortsPerWeek+" Short(s) per week</strong>: Shorts for discovery, long-form for watch hours and subscribers.</li>"+
-      "<li>To hit the goal in ~90 days you need a median of about <strong>"+fmt(medianFor90)+" views/video</strong> — that comes from topic + packaging quality, not more uploads.</li>"+
-      "<li>Double down on your proven winner"+(bestTitle?" (“"+esc(bestTitle)+"”)":"")+" with a sequel series before trying unproven topics.</li>"+
-    "</ul>"+
-    "<p class='an-h'>Content to make next — scored</p><div class='ideas'>"+
-      ideas.map(function(d){return "<div class='idea'><span class='score'>"+d.score+"</span><div><h4>"+esc(d.title)+"</h4><p>"+esc(d.why)+"</p></div></div>"}).join("")+
-    "</div>"+
-    "<div class='an-actions'><button class='btn primary' type='button' id='an-copy'>Copy report</button>"+
-    "<button class='btn' type='button' id='an-download'>Download report (.txt)</button>"+
-    "<button class='btn' type='button' id='an-again'>Clear / analyze another channel</button></div>"+
-    "<p class='hint' id='an-copy-note'>Estimates from the numbers you entered. Genuine audience growth only — no fake views, ever.</p>";
-
-  lastReport="CHANNEL GROWTH REPORT — "+name+"\n"+
-    fmt(subs)+" subscribers · "+fmt(views)+" total views · "+fmt(videos)+" videos\n"+
-    "Avg views/video: "+fmt(avg)+" · Median baseline: "+fmt(base)+" · Subs per 1k views: "+subsPer1k.toFixed(1)+"\n\n"+
-    "AUDIT\n"+findings.map(function(f){return "- "+f}).join("\n")+"\n\n"+
-    (hasCp?"COMPETITOR: "+cpName+" — "+fmt(cpSubs)+" subs, "+fmt(cpViews)+" views, "+fmt(cpMedian)+" median views/video\n\n":"")+
-    "NEXT 100,000 VIEWS — road to "+fmt(milestone)+"\n"+
-    "- Gap: "+fmt(gap)+" views\n"+
-    "- Videos needed: "+fmt(atMedian)+" at current median, "+fmt(at2x)+" at 2x, "+fmt(at3x)+" at 3x\n"+
-    "- At "+cadence+" video(s)/week with tripled median: ~"+fmt(weeks3x)+" weeks\n"+
-    "- Format: "+longPerWeek+" long-form + "+shortsPerWeek+" Short(s) per week\n\n"+
-    "CONTENT TO MAKE NEXT\n"+ideas.map(function(d,i){return (i+1)+". ["+d.score+"] "+d.title+" — "+d.why}).join("\n")+
-    "\n\nEstimates from entered numbers. Genuine views only.";
-
-  $("an-copy").addEventListener("click",function(){
-    var note=$("an-copy-note");
-    function done(){note.textContent="Report copied — paste it anywhere."}
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(lastReport).then(done,function(){note.textContent="Copy was blocked by the browser — use Download instead."});
-    }else{note.textContent="Copy isn't available here — use Download instead."}
-  });
-  $("an-download").addEventListener("click",function(){
-    var blob=new Blob([lastReport],{type:"text/plain"});
-    var a=document.createElement("a");
-    a.href=URL.createObjectURL(blob);
-    a.download="channel-growth-report.txt";
-    document.body.appendChild(a);a.click();a.remove();
-    setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
-  });
-  anHasReport=true; anNumbersFor=link;
-  if(link!=="@misaalstudiourdu")anExampleLoaded=false;
-  $("an-again").addEventListener("click",function(){anClearAll(true)});
-  var st=$("an-status"); st.className="an-status ready";
-  st.textContent="Report ready for "+name+" — change the channel link and the old report and numbers clear automatically.";
-  $("an-result").scrollIntoView({behavior:"smooth",block:"nearest"});
 });
 })();
 </script>
